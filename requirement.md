@@ -10,13 +10,16 @@ Membangun website portofolio personal yang menampilkan profil, keahlian, pendidi
 
 | Area | Requirement |
 |---|---|
-| Teknologi | React dengan TypeScript |
+| Teknologi | React dengan TypeScript, Vite, Tailwind CSS, dan npm |
+| Font | Poppins dari Google Fonts dengan fallback `system-ui, sans-serif` |
+| Lokasi aplikasi | Folder `website/` di root workspace |
+| Struktur source | Komponen di `website/src/components/`, aset di `website/src/assets/`, dan terjemahan di `website/src/i18n.ts` |
 | Konten | Statis; tidak memerlukan CMS atau panel admin |
-| Bahasa | Bahasa Indonesia dan Inggris; pengguna mengganti bahasa melalui tombol di navbar |
-| Tema | Tersedia tema gelap dan terang; tema awal adalah gelap seperti `design.md` |
+| Bahasa | Bahasa Indonesia dan Inggris; tombol navbar mengganti bahasa. Bahasa awal selalu Bahasa Indonesia dan pilihan bahasa tidak disimpan. |
+| Tema | Tersedia tema gelap dan terang; tema awal selalu gelap seperti `design.md` dan pilihan pengguna tidak disimpan. Tema terang mengikuti arah inversi monokrom; nilai token warna spesifik masih TBD. |
 | Profil hero | Nama: **Kelvin Ananda Mirden** |
-| Jabatan hero | **Undergraduate on Internet Engineering Technology** |
-| Bagian website | Tentang Saya, Keahlian, Proyek/Portofolio, Pendidikan, Kontak, dan CV/Resume |
+| Jabatan hero | Indonesia: **Mahasiswa Teknologi Rekayasa Internet**; English: **Undergraduate on Internet Engineering Technology** |
+| Urutan bagian | Hero, Tentang Saya, Keahlian, Pendidikan, Proyek/Portofolio, Kontak, CV/Resume |
 | Keahlian | Disajikan dalam bentuk card |
 | Proyek awal | Dua proyek |
 | Informasi proyek | Gambar, judul, informasi/ringkasan, serta tautan repo dan/atau website proyek yang opsional |
@@ -26,27 +29,28 @@ Membangun website portofolio personal yang menampilkan profil, keahlian, pendidi
 
 ## 3. Struktur dan konten
 
-Website mencakup bagian-bagian berikut. Urutan final antarbagian **TBD**.
+Website mencakup bagian-bagian berikut dalam urutan yang telah ditetapkan.
 
-1. **Hero** — menampilkan nama dan jabatan. `design.md` mengarahkan nama depan diikuti simbol `©`; bentuk akhir untuk nama lengkap masih perlu dipastikan.
+1. **Hero** — menampilkan nama **Kelvin Ananda Mirden©** dan jabatan dalam bahasa yang dipilih. Simbol © mengikuti nama dengan ukuran yang sama seperti yang diarahkan `design.md`.
 2. **Tentang Saya** — isi dan panjang konten **TBD**.
 3. **Keahlian** — ditampilkan sebagai card; daftar keahlian dan pengelompokan **TBD**.
-4. **Proyek/Portofolio** — menampilkan dua proyek. Setiap proyek dapat memuat gambar, judul, informasi/ringkasan, dan tautan repo atau website proyek. Tautan bersifat opsional.
-5. **Pendidikan** — informasi pendidikan **TBD**.
-6. **Kontak** — metode dan detail kontak **TBD**.
-7. **CV/Resume** — sediakan aksi unduh CV. Berkas CV **TBD**.
+4. **Pendidikan** — informasi pendidikan **TBD**.
+5. **Proyek/Portofolio** — menampilkan dua proyek. Setiap proyek dapat memuat gambar, judul, informasi/ringkasan, dan tautan repo atau website proyek. Tautan bersifat opsional.
+6. **Kontak** — tampilkan LinkedIn (`https://www.linkedin.com/in/kelvin-ananda-mirden-454320307/`) dan GitHub (`https://github.com/imkylevinn/`). Jangan tampilkan email.
+7. **CV/Resume** — sediakan aksi unduh CV. Berkas akan diberikan nanti; format dan lokasinya **TBD**.
 
 ### Foto dan aset
 
-Foto potret, gambar proyek, CV, dan aset lain belum disediakan. Jangan menggunakan foto atau aset stok tanpa persetujuan. Ketersediaan foto hero dan perlakuan sementara jika foto belum ada **TBD**. Semua foto yang digunakan wajib memiliki teks alternatif yang sesuai.
+Foto potret, gambar proyek, CV, dan aset lain belum disediakan. Jangan menggunakan foto atau aset stok tanpa persetujuan. Gunakan placeholder netral untuk area foto hero sementara menunggu foto dari pemilik. Alt text ditentukan setelah foto tersedia; semua foto yang digunakan wajib memiliki teks alternatif yang sesuai.
 
 ## 4. Perilaku website
 
 - Navigasi mengarah ke bagian-bagian yang tersedia.
-- Tombol bahasa di navbar mengganti konten antara Bahasa Indonesia dan Inggris. Terjemahan untuk seluruh konten harus tersedia; bahasa awal **TBD**.
-- Toggle tema berpindah antara tema gelap dan terang. Tema gelap menjadi tema awal. Palet dan spesifikasi tema terang belum ditetapkan di `design.md` dan perlu diputuskan sebelum implementasi visual tema terang.
+- Tombol bahasa di navbar mengganti konten antara Bahasa Indonesia dan Inggris. Terjemahan untuk seluruh konten harus tersedia; bahasa awal selalu Bahasa Indonesia dan pilihan bahasa tidak disimpan.
+- Terjemahan Inggris dapat disiapkan setelah konten Bahasa Indonesia disetujui.
+- Toggle tema berpindah antara tema gelap dan terang. Tema gelap selalu menjadi tema awal dan pilihan tema tidak disimpan. Arah tema terang adalah inversi monokrom; nilai palet spesifik perlu diputuskan sebelum implementasi visualnya.
 - Tidak ada filter proyek pada versi awal.
-- Tautan website proyek membuka tujuan eksternal secara langsung jika URL tersedia. Keputusan tentang tab yang sama atau tab baru, serta perilaku ketika URL website tidak tersedia, **TBD**.
+- Tautan website proyek membuka tujuan eksternal di tab baru jika URL tersedia. Jika URL website tidak tersedia, card proyek tetap ditampilkan tanpa tautan.
 - Tombol unduh CV memerlukan berkas CV final; lokasi dan format berkas **TBD**.
 - Detail kontak tidak boleh direkayasa atau dipublikasikan sebelum diberikan.
 
@@ -74,7 +78,7 @@ Tampilan dasar mengikuti `design.md`:
 | `ash` | `#8A8A8A` | Metadata singkat; jangan digunakan untuk paragraf panjang |
 | `paper-hover` | `#E5E5E5` | Keadaan hover tombol terang |
 
-Pastikan kontras teks minimal 4.5:1. Tema terang belum memiliki token warna yang disepakati; jangan menetapkan paletnya sendiri.
+Pastikan kontras teks minimal 4.5:1. Arah tema terang adalah inversi monokrom, tetapi token warna spesifik belum disepakati; jangan menetapkan paletnya sendiri.
 
 ### Tipografi
 
@@ -119,10 +123,11 @@ Gunakan Poppins untuk seluruh teks. Skala yang ditentukan dalam `design.md`:
 
 ## 6. Batasan implementasi yang diketahui
 
-- Implementasi harus menggunakan React dan TypeScript, tetapi toolchain/build tool, cara styling, package manager, dan struktur proyek **TBD**.
+- Implementasi menggunakan React, TypeScript, Vite, Tailwind CSS, dan npm.
+- Komponen disimpan di `website/src/components/`, aset di `website/src/assets/`, dan terjemahan di `website/src/i18n.ts`.
 - Konten statis; kebutuhan backend, database, dan CMS belum ada.
 - Hosting, domain, serta proses deployment **TBD**.
-- `design.md` merujuk ke sticker sheet `components/button.html`, `components/card.html`, `components/list.html`, dan `components/typography.html`. File-file tersebut belum tersedia di workspace saat requirement ini dibuat. Jangan menganggapnya tersedia; tentukan apakah akan disediakan atau tidak sebelum menggunakannya sebagai sumber implementasi.
+- `design.md` merujuk ke sticker sheet `components/button.html`, `components/card.html`, `components/list.html`, dan `components/typography.html`. File-file tersebut tidak tersedia; buat komponen React langsung berdasarkan arahan di `design.md`.
 
 ## 7. Kriteria penerimaan
 
@@ -139,17 +144,22 @@ Gunakan Poppins untuk seluruh teks. Skala yang ditentukan dalam `design.md`:
 
 | Keputusan | Status |
 |---|---|
-| Palet, kontras, dan detail visual tema terang | TBD |
-| Apakah pilihan tema disimpan saat pengguna kembali | TBD |
-| Bahasa awal saat halaman dibuka | TBD |
-| Urutan bagian halaman | TBD |
-| Bentuk persis nama hero dan penggunaan simbol `©` | TBD |
-| Foto potret, alt text, dan perlakuan sementara sebelum foto tersedia | TBD |
+| Arah tema terang | Inversi monokrom |
+| Nilai token, kontras, dan detail visual tema terang | TBD |
+| Apakah pilihan tema disimpan saat pengguna kembali | Tidak; selalu mulai dari tema gelap |
+| Bahasa awal saat halaman dibuka | Bahasa Indonesia |
+| Penyimpanan bahasa pilihan | Tidak; kembali ke Bahasa Indonesia saat halaman dibuka ulang |
+| Urutan bagian halaman | Hero → Tentang Saya → Keahlian → Pendidikan → Proyek/Portofolio → Kontak → CV/Resume |
+| Bentuk nama hero | Kelvin Ananda Mirden© |
+| Foto potret | Akan diberikan nanti |
+| Perlakuan sebelum foto tersedia | Gunakan placeholder netral |
+| Alt text foto | TBD sampai foto tersedia |
 | Konten Tentang Saya, daftar keahlian, dan informasi pendidikan | TBD |
 | Data dan gambar untuk dua proyek; perilaku jika URL website proyek tidak tersedia | TBD |
-| Tab yang sama atau tab baru untuk tautan proyek | TBD |
-| Metode/detail kontak | TBD |
-| Berkas, format, dan lokasi CV | TBD |
-| Toolchain React/TypeScript, styling, package manager, dan struktur proyek | TBD |
+| Tab tujuan tautan proyek | Tab baru |
+| Tampilan proyek tanpa URL website | Card tetap ditampilkan tanpa tautan |
+| Metode/detail kontak | LinkedIn dan GitHub; email tidak ditampilkan |
+| Berkas CV | Akan diberikan nanti |
+| Format dan lokasi CV | TBD |
 | Hosting dan domain | TBD |
-| Ketersediaan atau pengganti file komponen yang dirujuk `design.md` | TBD |
+| Penanganan file komponen yang dirujuk `design.md` | Buat komponen React langsung berdasarkan design.md; sticker sheet tidak diperlukan |
