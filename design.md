@@ -162,6 +162,7 @@ rounded:
 Gerakan memakai GSAP, bersifat halus, tenang, dan selalu menghormati `prefers-reduced-motion`.
 - Saat halaman dimuat: judul hero naik 36px dan muncul selama 850ms; subjudul menyusul, lalu placeholder foto memudar sambil scale dari 1.04 ke 1.
 - Saat bagian masuk viewport: heading naik 32px sambil muncul; garis bagian membentang dan tautan kontak masuk berurutan.
+- Animasi hero dan bagian diulang setiap kali slide dimasuki kembali, termasuk ketika pengguna kembali ke slide sebelumnya.
 - Navbar masuk dengan stagger; menu mobile turun dan itemnya masuk berurutan.
 - Tombol menginversi warna saat hover/fokus ke `paper-hover` (`#E5E5E5`) dengan teks `ink` selama 500ms menggunakan timing `cubic-bezier(0.23, 1, 0.32, 1)`. Pada bidang terang, pertahankan border `ink`.
 - Tombol dan tautan juga mendapat lift/scale ringan selama 200ms.

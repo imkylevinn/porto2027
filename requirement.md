@@ -119,6 +119,7 @@ Gunakan Helvetica Neue untuk heading, Inter untuk teks isi, dan IBM Plex Mono un
 ### Motion dan aksesibilitas
 
 - Gunakan GSAP untuk animasi hero bertahap, reveal judul/garis bagian saat discroll, serta animasi masuk navbar dan menu mobile.
+- Animasi hero dan reveal tiap section berjalan kembali setiap kali section dimasuki; animasi tidak hanya berjalan sekali.
 - Tombol menginversi warna saat hover dan fokus: pada latar gelap menjadi latar `paper-hover` dengan teks `ink`; pada latar terang menjadi latar `paper-hover` dengan teks `ink` dan border `ink`. Transisi warna 500ms dengan `cubic-bezier(0.23, 1, 0.32, 1)`.
 - Hover tombol juga memberi lift/scale ringan selama 200ms. Underline navbar membentang saat hover atau fokus.
 - Hormati `prefers-reduced-motion`.

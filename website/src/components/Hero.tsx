@@ -21,7 +21,15 @@ export default function Hero({ language }: HeroProps) {
   useGSAP(
     () => {
       gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
-        const timeline = gsap.timeline()
+        const timeline = gsap.timeline({
+          scrollTrigger: {
+            trigger: heroRef.current,
+            start: 'top 82%',
+            end: () =>
+              `bottom top+=${document.querySelector('header')?.getBoundingClientRect().height ?? 0}px`,
+            toggleActions: 'play none restart reset',
+          },
+        })
 
         timeline
           .fromTo(

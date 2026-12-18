@@ -33,7 +33,9 @@ function App() {
             scrollTrigger: {
               trigger: section,
               start: 'top 82%',
-              once: true,
+              end: () =>
+                `bottom top+=${document.querySelector('header')?.getBoundingClientRect().height ?? 0}px`,
+              toggleActions: 'play none restart reset',
             },
           })
 
