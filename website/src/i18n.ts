@@ -15,6 +15,7 @@ export const translations = {
     menuClose: 'Tutup menu',
     languageButton: 'EN',
     languageButtonLabel: 'Ganti bahasa ke Bahasa Inggris',
+    backToTop: 'Kembali ke atas',
     heroTitle: 'Mahasiswa Teknologi Rekayasa Internet',
     portraitPlaceholder: 'Foto profil belum tersedia',
     sections: {
@@ -32,6 +33,7 @@ export const translations = {
     menuClose: 'Close menu',
     languageButton: 'ID',
     languageButtonLabel: 'Change language to Indonesian',
+    backToTop: 'Back to top',
     heroTitle: 'Undergraduate on Internet Engineering Technology',
     portraitPlaceholder: 'Profile photo is not available yet',
     sections: {
@@ -49,6 +51,7 @@ export const translations = {
   menuClose: string
   languageButton: string
   languageButtonLabel: string
+  backToTop: string
   heroTitle: string
   portraitPlaceholder: string
   sections: Record<SectionId, string>

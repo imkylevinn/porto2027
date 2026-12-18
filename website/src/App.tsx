@@ -4,6 +4,7 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import ContactSection from './components/ContactSection'
 import Hero from './components/Hero'
+import SiteFooter from './components/SiteFooter'
 import SiteHeader from './components/SiteHeader'
 import { translations, type Language, type SectionId } from './i18n'
 
@@ -97,10 +98,26 @@ function App() {
       />
       <main ref={mainRef}>
         <Hero language={language} />
-        {sectionIds.map((sectionId, sectionIndex) =>
-          sectionId === 'contact' ? (
-            <ContactSection key={sectionId} language={language} />
-          ) : (
+        {sectionIds.map((sectionId, sectionIndex) => {
+          if (sectionId === 'contact') {
+            return <ContactSection key={sectionId} language={language} />
+          }
+
+          const sectionContent = (
+            <div className="portfolio-grid">
+              <h2
+                className={`section-heading col-span-12 font-medium text-headline-lg-mobile md:text-headline-lg ${
+                  sectionIndex % 2 === 0 ? 'text-on-paper' : 'text-on-ink'
+                }`}
+                id={`${sectionId}-heading`}
+              >
+                {translations[language].sections[sectionId]}
+              </h2>
+              <span className="section-rule col-span-12" aria-hidden="true" />
+            </div>
+          )
+
+          return (
             <section
               key={sectionId}
               id={sectionId}
@@ -110,23 +127,17 @@ function App() {
               data-reveal
               aria-labelledby={`${sectionId}-heading`}
             >
-              <div className="portfolio-grid">
-                <h2
-                  className={`section-heading col-span-12 font-medium text-headline-lg-mobile md:text-headline-lg ${
-                    sectionIndex % 2 === 0 ? 'text-on-paper' : 'text-on-ink'
-                  }`}
-                  id={`${sectionId}-heading`}
-                >
-                  {translations[language].sections[sectionId]}
-                </h2>
-                <span
-                  className="section-rule col-span-12"
-                  aria-hidden="true"
-                />
-              </div>
+              {sectionId === 'resume' ? (
+                <div className="resume-section-content">
+                  {sectionContent}
+                  <SiteFooter language={language} />
+                </div>
+              ) : (
+                sectionContent
+              )}
             </section>
-          ),
-        )}
+          )
+        })}
       </main>
     </>
   )

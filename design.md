@@ -53,6 +53,7 @@ Latar berganti terang dan gelap per bagian, dimulai dari hero gelap. Setiap bagi
 
 Teks memakai `on-ink` di bidang gelap dan `on-paper` di bidang terang. Pola ini adalah ritme permukaan dalam satu halaman, bukan toggle tema.
 Slide dengan konten yang melebihi tinggi viewport tetap dapat digulir sampai akhir sebelum snap ke bagian berikutnya.
+Footer ditempatkan di bagian bawah slide CV/Resume agar tidak menambah slide tersendiri.
 
 ## Typography
 

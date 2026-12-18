@@ -37,7 +37,7 @@ Website mencakup bagian-bagian berikut dalam urutan yang telah ditetapkan.
 4. **Pendidikan** — informasi pendidikan **TBD**.
 5. **Proyek/Portofolio** — menampilkan dua proyek. Setiap proyek dapat memuat gambar, judul, informasi/ringkasan, dan tautan repo atau website proyek. Tautan bersifat opsional.
 6. **Kontak** — tampilkan LinkedIn (`https://www.linkedin.com/in/kelvin-ananda-mirden-454320307/`), GitHub (`https://github.com/imkylevinn/`), dan Instagram (`https://www.instagram.com/kwlpinn._/`) dengan ikon masing-masing. Jangan tampilkan email.
-7. **CV/Resume** — sediakan aksi unduh CV. Berkas akan diberikan nanti; format dan lokasinya **TBD**.
+7. **CV/Resume** — sediakan aksi unduh CV. Berkas akan diberikan nanti; format dan lokasinya **TBD**. Sertakan footer dengan copyright dan tautan kembali ke hero pada slide ini.
 
 ### Foto dan aset
 
@@ -48,6 +48,7 @@ Foto potret, gambar proyek, CV, dan aset lain belum disediakan. Jangan menggunak
 - Navigasi mengarah ke bagian-bagian yang tersedia.
 - Halaman bergerak vertikal dengan satu bagian per slide dan snap ke awal bagian setelah scroll; navbar tetap tersedia di bagian atas.
 - Bagian yang kontennya lebih tinggi dari viewport tetap dapat digulir sampai selesai.
+- Footer berada di bagian bawah slide CV/Resume dan tidak menjadi slide tambahan.
 - Tombol bahasa di navbar mengganti konten antara Bahasa Indonesia dan Inggris. Terjemahan untuk seluruh konten harus tersedia; bahasa awal selalu Bahasa Indonesia dan pilihan bahasa tidak disimpan.
 - Terjemahan Inggris dapat disiapkan setelah konten Bahasa Indonesia disetujui.
 - Toggle tema berpindah antara tema gelap dan terang. Tema gelap selalu menjadi tema awal dan pilihan tema tidak disimpan. Arah tema terang adalah inversi monokrom; nilai palet spesifik perlu diputuskan sebelum implementasi visualnya.
