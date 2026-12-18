@@ -11,7 +11,7 @@ Membangun website portofolio personal yang menampilkan profil, keahlian, pendidi
 | Area | Requirement |
 |---|---|
 | Teknologi | React dengan TypeScript, Vite, Tailwind CSS, npm, dan GSAP untuk animasi |
-| Font | Inter dari Google Fonts untuk teks isi/navigasi; Helvetica Neue dengan fallback Helvetica dan Arial untuk heading |
+| Font | Helvetica Neue untuk heading; Inter untuk teks isi; IBM Plex Mono untuk label, navigasi, dan tombol |
 | Lokasi aplikasi | Folder `website/` di root workspace |
 | Struktur source | Komponen di `website/src/components/`, aset di `website/src/assets/`, dan terjemahan di `website/src/i18n.ts` |
 | Konten | Statis; tidak memerlukan CMS atau panel admin |
@@ -36,7 +36,7 @@ Website mencakup bagian-bagian berikut dalam urutan yang telah ditetapkan.
 3. **Keahlian** — ditampilkan sebagai card; daftar keahlian dan pengelompokan **TBD**.
 4. **Pendidikan** — informasi pendidikan **TBD**.
 5. **Proyek/Portofolio** — menampilkan dua proyek. Setiap proyek dapat memuat gambar, judul, informasi/ringkasan, dan tautan repo atau website proyek. Tautan bersifat opsional.
-6. **Kontak** — tampilkan LinkedIn (`https://www.linkedin.com/in/kelvin-ananda-mirden-454320307/`) dan GitHub (`https://github.com/imkylevinn/`). Jangan tampilkan email.
+6. **Kontak** — tampilkan LinkedIn (`https://www.linkedin.com/in/kelvin-ananda-mirden-454320307/`), GitHub (`https://github.com/imkylevinn/`), dan Instagram (`https://www.instagram.com/kwlpinn._/`) dengan ikon masing-masing. Jangan tampilkan email.
 7. **CV/Resume** — sediakan aksi unduh CV. Berkas akan diberikan nanti; format dan lokasinya **TBD**.
 
 ### Foto dan aset
@@ -64,7 +64,7 @@ Tampilan dasar mengikuti `design.md`:
 - Palet monokrom tanpa warna aksen; latar bagian berganti gelap/terang secara konsisten mulai dari hero gelap.
 - Beri ruang kosong yang lega dan satu fokus utama per layar.
 - Panel hero membulat tanpa border putih; hindari bayangan.
-- Gunakan Inter untuk teks isi dan navigasi; gunakan Helvetica Neue dengan fallback Helvetica dan Arial untuk heading.
+- Gunakan Helvetica Neue untuk heading, Inter untuk teks isi, dan IBM Plex Mono untuk label, navigasi, serta tombol.
 - Urutan latar bagian: Hero gelap → Tentang Saya terang → Keahlian gelap → Pendidikan terang → Proyek gelap → Kontak terang → CV/Resume gelap.
 - Foto hero menyatu dengan latar gelap dan tidak boleh tertutup teks.
 - Bahasa editorial ringkas, lugas, dan menghindari klise pemasaran.
@@ -85,7 +85,7 @@ Pastikan kontras teks minimal 4.5:1. Pola latar terang/gelap per bagian bukan to
 
 ### Tipografi
 
-Gunakan Helvetica Neue untuk heading dan Inter untuk teks isi/navigasi. Skala yang ditentukan dalam `design.md`:
+Gunakan Helvetica Neue untuk heading, Inter untuk teks isi, dan IBM Plex Mono untuk label, navigasi, serta tombol. Skala yang ditentukan dalam `design.md`:
 
 | Gaya | Ukuran | Weight | Line height | Letter spacing |
 |---|---:|---:|---:|---:|
@@ -105,7 +105,7 @@ Gunakan Helvetica Neue untuk heading dan Inter untuk teks isi/navigasi. Skala ya
 - Desktop: margin luar panel hero 40–64px tanpa border putih.
 - Layar di bawah 768px: margin luar panel hero 12px tanpa border.
 - Setiap bagian mengisi tinggi viewport yang tersedia di bawah navbar tetap dan menjadi satu slide vertikal.
-- Radius: panel hero 20px; panel/kartu 8px; tombol berbentuk pil 999px.
+- Radius: panel hero 20px; panel/kartu 8px; tombol bersudut siku (0px); tautan navigasi boleh berbentuk pil 999px.
 - Spasi: 4, 8, 16, 24, 40, 64, 96, dan 128px.
 
 ### Responsif
@@ -114,6 +114,7 @@ Gunakan Helvetica Neue untuk heading dan Inter untuk teks isi/navigasi. Skala ya
 - **768–1023px:** navigasi menjadi menu; foto hero sekitar 50% lebar.
 - **<768px:** foto di atas dan teks di bawah; gunakan margin luar panel hero 12px tanpa border putih.
 - Semua bagian dan kontrol harus tetap dapat digunakan pada layar kecil.
+- Ikon LinkedIn, GitHub, dan Instagram tampil bersama label tautan kontak dan tetap memiliki nama yang dapat dibaca pembaca layar.
 
 ### Motion dan aksesibilitas
 
@@ -167,7 +168,7 @@ Gunakan Helvetica Neue untuk heading dan Inter untuk teks isi/navigasi. Skala ya
 | Data dan gambar untuk dua proyek; perilaku jika URL website proyek tidak tersedia | TBD |
 | Tab tujuan tautan proyek | Tab baru |
 | Tampilan proyek tanpa URL website | Card tetap ditampilkan tanpa tautan |
-| Metode/detail kontak | LinkedIn dan GitHub; email tidak ditampilkan |
+| Metode/detail kontak | LinkedIn, GitHub, dan Instagram; email tidak ditampilkan |
 | Berkas CV | Akan diberikan nanti |
 | Format dan lokasi CV | TBD |
 | Hosting dan domain | TBD |

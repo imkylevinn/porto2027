@@ -109,7 +109,7 @@ export default function SiteHeader({
       >
         <div className="col-span-12 flex justify-end gap-sm lg:absolute lg:right-0 lg:top-1/2 lg:-translate-y-1/2">
           <button
-            className="site-header-control button-invert min-h-[44px] min-w-[44px] rounded-pill border border-line px-md text-label-md text-on-ink"
+            className="site-header-control button-invert min-h-[44px] min-w-[44px] rounded-none border border-line px-md font-mono text-label-sm uppercase tracking-[0.12em] text-on-ink"
             type="button"
             aria-label={content.languageButtonLabel}
             onClick={onLanguageChange}
@@ -119,7 +119,7 @@ export default function SiteHeader({
             {content.languageButton}
           </button>
           <button
-            className="site-header-control button-invert min-h-[44px] rounded-pill border border-line px-md text-label-md text-on-ink lg:hidden"
+            className="site-header-control button-invert min-h-[44px] rounded-none border border-line px-md font-mono text-label-sm uppercase tracking-[0.12em] text-on-ink lg:hidden"
             type="button"
             aria-expanded={isMenuOpen}
             aria-controls="primary-navigation"
@@ -139,7 +139,7 @@ export default function SiteHeader({
           {navigationIds.map((sectionId) => (
             <li key={sectionId}>
               <a
-                className="site-nav-link relative flex min-h-[44px] items-center rounded-pill px-md text-label-md text-mist transition-colors duration-200 hover:text-on-ink"
+                className="site-nav-link relative flex min-h-[44px] items-center rounded-pill px-md font-mono text-label-sm uppercase tracking-[0.1em] text-mist transition-colors duration-200 hover:text-on-ink"
                 href={`#${sectionId}`}
                 onClick={() => setIsMenuOpen(false)}
                 onMouseEnter={(event) => animateHover(event.currentTarget, true)}

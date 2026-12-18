@@ -56,7 +56,7 @@ Slide dengan konten yang melebihi tinggi viewport tetap dapat digulir sampai akh
 
 ## Typography
 
-Gunakan **Helvetica Neue** (fallback `Helvetica, Arial, sans-serif`) untuk display dan heading, serta **Inter** (fallback `Helvetica Neue, Arial, sans-serif`) untuk teks isi dan navigasi. Hierarki tipografi mengandalkan skala ukuran yang kontras antara display hero yang masif, judul bagian, subjudul ringan, dan teks isi yang lega.
+Gunakan **Helvetica Neue** (fallback `Helvetica, Arial, sans-serif`) untuk display dan heading, **Inter** (fallback `Helvetica Neue, Arial, sans-serif`) untuk teks isi, serta **IBM Plex Mono** (fallback `ui-monospace, monospace`) untuk label, navigasi, dan tombol. Hierarki tipografi mengandalkan skala ukuran yang kontras antara display hero yang masif, judul bagian, label, dan teks isi yang lega.
 
 ```yaml
 typography:
@@ -103,13 +103,13 @@ typography:
     lineHeight: 1.7
     letterSpacing: 0em
   label-md:
-    fontFamily: 'Inter, "Helvetica Neue", Arial, sans-serif'
+    fontFamily: 'IBM Plex Mono, ui-monospace, monospace'
     fontSize: 14px
     fontWeight: 400
     lineHeight: 1
     letterSpacing: 0em
   label-sm:
-    fontFamily: 'Inter, "Helvetica Neue", Arial, sans-serif'
+    fontFamily: 'IBM Plex Mono, ui-monospace, monospace'
     fontSize: 12px
     fontWeight: 400
     lineHeight: 1.3
@@ -146,12 +146,14 @@ Tanpa bayangan. Kedalaman berasal sepenuhnya dari perbedaan nada gelap antara `i
 Bingkai membulat membuat halaman terasa seperti sebuah karya yang dipajang.
 - Bingkai panel hero: `20px`
 - Panel dalam dan kartu karya: `8px`
-- Tombol utama dan sekunder: `999px` (pil)
+- Tombol utama dan sekunder: `0px` (sudut siku)
+- Tautan navigasi: `999px` (pil)
 
 ```yaml
 rounded:
   frame: 20px
   panel: 8px
+  button: 0px
   pill: 999px
 ```
 
@@ -211,6 +213,6 @@ Component implementations live as individual HTML sticker sheet files in
 **Hindari:**
 - Gradien warna-warni.
 - Bayangan tebal.
-- Menggunakan font selain Helvetica Neue untuk heading atau Inter untuk teks isi.
+- Menggunakan font selain Helvetica Neue untuk heading, Inter untuk teks isi, atau IBM Plex Mono untuk label/navigasi/tombol.
 - Ikon dekoratif yang tidak perlu.
 - Teks menimpa wajah pada foto potret.
