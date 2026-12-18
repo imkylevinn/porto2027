@@ -5,7 +5,7 @@ description: "Sistem desain monokrom editorial yang tenang, percaya diri, dan si
 
 ## Overview
 
-Portofolio personal yang tenang, percaya diri, dan sinematik. Hanya hitam, putih, dan abu-abu. Karakternya datang dari nama berukuran sangat besar dan foto potret hitam-putih yang menyatu dengan latar.
+Portofolio personal yang tenang, percaya diri, dan sinematik. Hanya hitam, putih, dan abu-abu. Karakternya datang dari nama berukuran sangat besar, foto potret hitam-putih yang menyatu dengan latar, serta ritme bidang gelap dan terang.
 
 Prinsip utama:
 - Tanpa warna aksen. Hierarki dibangun dari ukuran, ketebalan, dan kontras.
@@ -20,7 +20,8 @@ Palet monokrom murni tanpa warna aksen. Kontras dibangun melalui gradasi gelap (
 - **ink (`#0F0F0F`):** Latar utama halaman.
 - **surface (`#181818`):** Kartu dan area terangkat.
 - **line (`#2A2A2A`):** Garis pemisah tipis.
-- **paper (`#FFFFFF`):** Judul, tombol utama, bingkai putih hero, dan latar penutup bagian kontak.
+- **paper (`#FFFFFF`):** Bidang terang dan teks utama pada bidang gelap.
+- **paper-hover (`#E5E5E5`):** Latar tombol saat warna diinvers pada hover/fokus.
 - **mist (`#BDBDBD`):** Subjudul dan teks isi.
 - **ash (`#8A8A8A`):** Keterangan kecil dan metadata singkat.
 
@@ -38,62 +39,77 @@ colors:
   ash: "#8A8A8A"
 ```
 
+## Section Surfaces
+
+Latar berganti terang dan gelap per bagian, dimulai dari hero gelap. Setiap bagian menjadi satu slide vertikal dengan scroll snap; navbar tetap menempel di bagian atas.
+
+1. Hero — `ink`
+2. Tentang Saya — `paper`
+3. Keahlian — `ink`
+4. Pendidikan — `paper`
+5. Proyek — `ink`
+6. Kontak — `paper`
+7. CV/Resume — `ink`
+
+Teks memakai `on-ink` di bidang gelap dan `on-paper` di bidang terang. Pola ini adalah ritme permukaan dalam satu halaman, bukan toggle tema.
+Slide dengan konten yang melebihi tinggi viewport tetap dapat digulir sampai akhir sebelum snap ke bagian berikutnya.
+
 ## Typography
 
-Satu keluarga font: **Poppins** (fallback `system-ui, sans-serif`). Hierarki tipografi mengandalkan skala ukuran yang kontras antara display hero yang masif, judul bagian, subjudul ringan, dan teks isi yang lega.
+Gunakan **Helvetica Neue** (fallback `Helvetica, Arial, sans-serif`) untuk display dan heading, serta **Inter** (fallback `Helvetica Neue, Arial, sans-serif`) untuk teks isi dan navigasi. Hierarki tipografi mengandalkan skala ukuran yang kontras antara display hero yang masif, judul bagian, subjudul ringan, dan teks isi yang lega.
 
 ```yaml
 typography:
   display-lg:
-    fontFamily: "Poppins"
+    fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif'
     fontSize: 112px
     fontWeight: 500
     lineHeight: 0.95
     letterSpacing: -0.03em
   display-lg-mobile:
-    fontFamily: "Poppins"
+    fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif'
     fontSize: 32px
     fontWeight: 500
     lineHeight: 1.05
     letterSpacing: -0.02em
   headline-lg:
-    fontFamily: "Poppins"
+    fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif'
     fontSize: 56px
     fontWeight: 500
     lineHeight: 1.1
     letterSpacing: -0.02em
   headline-lg-mobile:
-    fontFamily: "Poppins"
+    fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif'
     fontSize: 32px
     fontWeight: 500
     lineHeight: 1.15
     letterSpacing: -0.02em
   headline-md:
-    fontFamily: "Poppins"
+    fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif'
     fontSize: 24px
     fontWeight: 500
     lineHeight: 1.3
     letterSpacing: -0.01em
   title-lg:
-    fontFamily: "Poppins"
+    fontFamily: 'Inter, "Helvetica Neue", Arial, sans-serif'
     fontSize: 24px
     fontWeight: 300
     lineHeight: 1.4
     letterSpacing: 0em
   body-lg:
-    fontFamily: "Poppins"
+    fontFamily: 'Inter, "Helvetica Neue", Arial, sans-serif'
     fontSize: 16px
     fontWeight: 300
     lineHeight: 1.7
     letterSpacing: 0em
   label-md:
-    fontFamily: "Poppins"
+    fontFamily: 'Inter, "Helvetica Neue", Arial, sans-serif'
     fontSize: 14px
     fontWeight: 400
     lineHeight: 1
     letterSpacing: 0em
   label-sm:
-    fontFamily: "Poppins"
+    fontFamily: 'Inter, "Helvetica Neue", Arial, sans-serif'
     fontSize: 12px
     fontWeight: 400
     lineHeight: 1.3
@@ -102,12 +118,12 @@ typography:
 
 ## Layout & Spacing
 
-Menggunakan grid 12 kolom dengan gutter 24px dan lebar maksimum 1280px. Panel hero dibingkai border putih 16px dengan margin luar 40–64px pada desktop (12px pada layar < 768px dengan bingkai putih 8px).
+Menggunakan grid 12 kolom dengan gutter 24px dan lebar maksimum 1280px. Panel hero tanpa border putih, dengan margin luar 40–64px pada desktop dan 12px pada layar < 768px.
 
 Penyesuaian responsif:
 - `>= 1024px`: Tata letak penuh, navigasi di tengah, foto hero ±40% lebar menempel di kanan bawah.
 - `768–1023px`: Navigasi menjadi menu, foto hero 50% lebar.
-- `< 768px`: Foto di atas, teks di bawah, bingkai putih 8px, margin luar 12px.
+- `< 768px`: Foto di atas, teks di bawah, margin luar panel hero 12px tanpa border.
 
 ```yaml
 spacing:
@@ -123,7 +139,7 @@ spacing:
 
 ## Elevation & Depth
 
-Tanpa bayangan. Kedalaman berasal sepenuhnya dari perbedaan nada gelap antara `ink` (`#0F0F0F`) dan `surface` (`#181818`), serta garis pemisah tipis `line` (`#2A2A2A`). Bagian kontak penutup menggunakan pembalikan kontras penuh dengan latar `paper` (`#FFFFFF`) dan teks `ink` (`#0F0F0F`).
+Tanpa bayangan. Kedalaman berasal sepenuhnya dari perbedaan nada gelap antara `ink` (`#0F0F0F`) dan `surface` (`#181818`), serta garis pemisah tipis `line` (`#2A2A2A`). Bagian berlatar terang menggunakan `paper` (`#FFFFFF`) dan teks `ink` (`#0F0F0F`). Tombol menginversi warna saat hover/fokus dengan tetap menjaga kontras terhadap bidang tempat tombol berada.
 
 ## Shapes
 
@@ -141,21 +157,31 @@ rounded:
 
 ## Motion & Micro-interaction
 
-Gerakan bersifat halus, tenang, dan selalu menghormati `prefers-reduced-motion`.
-- Saat halaman dimuat: nama naik 24px sambil muncul (700ms), lalu foto muncul perlahan.
-- Hover pada tombol dan kartu karya: transisi 200ms (foto karya bertransisi dari hitam-putih ke berwarna saat hover).
+Gerakan memakai GSAP, bersifat halus, tenang, dan selalu menghormati `prefers-reduced-motion`.
+- Saat halaman dimuat: judul hero naik 36px dan muncul selama 850ms; subjudul menyusul, lalu placeholder foto memudar sambil scale dari 1.04 ke 1.
+- Saat bagian masuk viewport: heading naik 32px sambil muncul; garis bagian membentang dan tautan kontak masuk berurutan.
+- Navbar masuk dengan stagger; menu mobile turun dan itemnya masuk berurutan.
+- Tombol menginversi warna saat hover/fokus ke `paper-hover` (`#E5E5E5`) dengan teks `ink` selama 500ms menggunakan timing `cubic-bezier(0.23, 1, 0.32, 1)`. Pada bidang terang, pertahankan border `ink`.
+- Tombol dan tautan juga mendapat lift/scale ringan selama 200ms.
+- Underline navbar membentang saat hover/fokus dengan GSAP.
+- Dalam mode reduced motion, animasi GSAP dan transisi warna dinonaktifkan; keadaan hover/fokus tetap terlihat tanpa animasi.
+- Slider tetap dapat digunakan dengan keyboard dan sentuhan; gunakan snap proximity dan matikan smooth scroll saat `prefers-reduced-motion` aktif.
 - Fokus keyboard wajib terlihat jelas: `outline: 2px solid` warna teks dengan `offset 3px`. Area sentuh minimal 44×44px.
 
 ```yaml
 motion:
   hero-reveal:
-    duration: 700ms
+    duration: 850ms
     delay: 0ms
     timingFunction: cubic-bezier(0.2, 0, 0, 1)
   hover-transition:
+    duration: 500ms
+    delay: 0ms
+    timingFunction: cubic-bezier(0.23, 1, 0.32, 1)
+  hover-lift:
     duration: 200ms
     delay: 0ms
-    timingFunction: ease-out
+    timingFunction: power2.out
 ```
 
 ## Voice & Content Strategy
@@ -178,11 +204,13 @@ Component implementations live as individual HTML sticker sheet files in
 **Lakukan:**
 - Biarkan nama mendominasi layar hero.
 - Jaga palet monokrom murni (`ink`, `surface`, `line`, `paper`, `mist`, `ash`).
+- Pertahankan urutan bidang gelap/terang dari hero hingga CV/Resume.
+- Pastikan tombol membalik warna dengan kontras yang sesuai pada bidang gelap maupun terang.
 - Gunakan foto berkualitas tinggi dengan peleburan tepi yang halus ke latar gelap dan teks alternatif pada semua foto.
 
 **Hindari:**
 - Gradien warna-warni.
 - Bayangan tebal.
-- Banyak jenis font (hanya Poppins).
+- Menggunakan font selain Helvetica Neue untuk heading atau Inter untuk teks isi.
 - Ikon dekoratif yang tidak perlu.
 - Teks menimpa wajah pada foto potret.

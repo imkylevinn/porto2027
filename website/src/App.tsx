@@ -1,8 +1,13 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { useGSAP } from '@gsap/react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import ContactSection from './components/ContactSection'
 import Hero from './components/Hero'
 import SiteHeader from './components/SiteHeader'
 import { translations, type Language, type SectionId } from './i18n'
+
+gsap.registerPlugin(ScrollTrigger)
 
 const sectionIds: SectionId[] = [
   'about',
@@ -15,6 +20,64 @@ const sectionIds: SectionId[] = [
 
 function App() {
   const [language, setLanguage] = useState<Language>('id')
+  const mainRef = useRef<HTMLElement>(null)
+
+  useGSAP(
+    () => {
+      gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+        gsap.utils.toArray<HTMLElement>('[data-reveal]').forEach((section) => {
+          const heading = section.querySelector('h2')
+          const rule = section.querySelector('.section-rule')
+          const links = gsap.utils.toArray<HTMLElement>('ul > li', section)
+          const timeline = gsap.timeline({
+            scrollTrigger: {
+              trigger: section,
+              start: 'top 82%',
+              once: true,
+            },
+          })
+
+          if (heading) {
+            timeline.fromTo(
+              heading,
+              { autoAlpha: 0, y: 32 },
+              {
+                autoAlpha: 1,
+                y: 0,
+                duration: 0.8,
+                ease: 'power3.out',
+              },
+            )
+          }
+
+          if (rule) {
+            timeline.fromTo(
+              rule,
+              { scaleX: 0 },
+              { scaleX: 1, duration: 0.55, ease: 'power2.out' },
+              '-=0.42',
+            )
+          }
+
+          if (links.length > 0) {
+            timeline.fromTo(
+              links,
+              { autoAlpha: 0, y: 18 },
+              {
+                autoAlpha: 1,
+                y: 0,
+                duration: 0.55,
+                stagger: 0.12,
+                ease: 'power2.out',
+              },
+              '-=0.3',
+            )
+          }
+        })
+      })
+    },
+    { scope: mainRef },
+  )
 
   useEffect(() => {
     document.documentElement.lang = language
@@ -30,24 +93,35 @@ function App() {
           )
         }
       />
-      <main>
+      <main ref={mainRef}>
         <Hero language={language} />
-        {sectionIds.map((sectionId) =>
+        {sectionIds.map((sectionId, sectionIndex) =>
           sectionId === 'contact' ? (
             <ContactSection key={sectionId} language={language} />
           ) : (
             <section
               key={sectionId}
               id={sectionId}
-              className="portfolio-grid scroll-mt-lg py-3xl"
+              className={`portfolio-section ${
+                sectionIndex % 2 === 0 ? 'section-light' : 'section-dark'
+              }`}
+              data-reveal
               aria-labelledby={`${sectionId}-heading`}
             >
-              <h2
-                className="col-span-12 font-medium text-headline-lg-mobile text-on-ink md:text-headline-lg"
-                id={`${sectionId}-heading`}
-              >
-                {translations[language].sections[sectionId]}
-              </h2>
+              <div className="portfolio-grid">
+                <h2
+                  className={`section-heading col-span-12 font-medium text-headline-lg-mobile md:text-headline-lg ${
+                    sectionIndex % 2 === 0 ? 'text-on-paper' : 'text-on-ink'
+                  }`}
+                  id={`${sectionId}-heading`}
+                >
+                  {translations[language].sections[sectionId]}
+                </h2>
+                <span
+                  className="section-rule col-span-12"
+                  aria-hidden="true"
+                />
+              </div>
             </section>
           ),
         )}

@@ -10,8 +10,8 @@ Membangun website portofolio personal yang menampilkan profil, keahlian, pendidi
 
 | Area | Requirement |
 |---|---|
-| Teknologi | React dengan TypeScript, Vite, Tailwind CSS, dan npm |
-| Font | Poppins dari Google Fonts dengan fallback `system-ui, sans-serif` |
+| Teknologi | React dengan TypeScript, Vite, Tailwind CSS, npm, dan GSAP untuk animasi |
+| Font | Inter dari Google Fonts untuk teks isi/navigasi; Helvetica Neue dengan fallback Helvetica dan Arial untuk heading |
 | Lokasi aplikasi | Folder `website/` di root workspace |
 | Struktur source | Komponen di `website/src/components/`, aset di `website/src/assets/`, dan terjemahan di `website/src/i18n.ts` |
 | Konten | Statis; tidak memerlukan CMS atau panel admin |
@@ -25,7 +25,7 @@ Membangun website portofolio personal yang menampilkan profil, keahlian, pendidi
 | Informasi proyek | Gambar, judul, informasi/ringkasan, serta tautan repo dan/atau website proyek yang opsional |
 | Aksi proyek | Tautan proyek mengarah langsung ke website proyek jika tersedia |
 | Filter proyek | Tidak diperlukan untuk versi awal |
-| Fitur | Navigasi antarbagian, unduh CV, detail/tautan proyek, animasi/transisi, toggle tema, dan tombol bahasa |
+| Fitur | Slider vertikal per bagian, navigasi antarbagian, unduh CV, detail/tautan proyek, animasi/transisi, toggle tema, dan tombol bahasa |
 
 ## 3. Struktur dan konten
 
@@ -46,6 +46,8 @@ Foto potret, gambar proyek, CV, dan aset lain belum disediakan. Jangan menggunak
 ## 4. Perilaku website
 
 - Navigasi mengarah ke bagian-bagian yang tersedia.
+- Halaman bergerak vertikal dengan satu bagian per slide dan snap ke awal bagian setelah scroll; navbar tetap tersedia di bagian atas.
+- Bagian yang kontennya lebih tinggi dari viewport tetap dapat digulir sampai selesai.
 - Tombol bahasa di navbar mengganti konten antara Bahasa Indonesia dan Inggris. Terjemahan untuk seluruh konten harus tersedia; bahasa awal selalu Bahasa Indonesia dan pilihan bahasa tidak disimpan.
 - Terjemahan Inggris dapat disiapkan setelah konten Bahasa Indonesia disetujui.
 - Toggle tema berpindah antara tema gelap dan terang. Tema gelap selalu menjadi tema awal dan pilihan tema tidak disimpan. Arah tema terang adalah inversi monokrom; nilai palet spesifik perlu diputuskan sebelum implementasi visualnya.
@@ -59,10 +61,11 @@ Foto potret, gambar proyek, CV, dan aset lain belum disediakan. Jangan menggunak
 Tampilan dasar mengikuti `design.md`:
 
 - Gaya editorial, tenang, percaya diri, dan sinematik.
-- Palet gelap monokrom tanpa warna aksen; hierarki dibangun dari ukuran, bobot, dan kontras.
+- Palet monokrom tanpa warna aksen; latar bagian berganti gelap/terang secara konsisten mulai dari hero gelap.
 - Beri ruang kosong yang lega dan satu fokus utama per layar.
-- Bingkai hero membulat; hindari bayangan.
-- Gunakan Poppins dengan fallback `system-ui, sans-serif`.
+- Panel hero membulat tanpa border putih; hindari bayangan.
+- Gunakan Inter untuk teks isi dan navigasi; gunakan Helvetica Neue dengan fallback Helvetica dan Arial untuk heading.
+- Urutan latar bagian: Hero gelap → Tentang Saya terang → Keahlian gelap → Pendidikan terang → Proyek gelap → Kontak terang → CV/Resume gelap.
 - Foto hero menyatu dengan latar gelap dan tidak boleh tertutup teks.
 - Bahasa editorial ringkas, lugas, dan menghindari klise pemasaran.
 
@@ -73,16 +76,16 @@ Tampilan dasar mengikuti `design.md`:
 | `ink` | `#0F0F0F` | Latar utama |
 | `surface` | `#181818` | Kartu dan area terangkat |
 | `line` | `#2A2A2A` | Garis pemisah |
-| `paper` | `#FFFFFF` | Teks/judul utama, tombol utama, dan latar bagian kontak |
+| `paper` | `#FFFFFF` | Latar bagian terang dan teks utama pada latar gelap |
 | `mist` | `#BDBDBD` | Subjudul dan teks isi |
 | `ash` | `#8A8A8A` | Metadata singkat; jangan digunakan untuk paragraf panjang |
-| `paper-hover` | `#E5E5E5` | Keadaan hover tombol terang |
+| `paper-hover` | `#E5E5E5` | Latar tombol saat warna diinvers pada hover/fokus |
 
-Pastikan kontras teks minimal 4.5:1. Arah tema terang adalah inversi monokrom, tetapi token warna spesifik belum disepakati; jangan menetapkan paletnya sendiri.
+Pastikan kontras teks minimal 4.5:1. Pola latar terang/gelap per bagian bukan toggle tema global; spesifikasi tema terang global tetap TBD.
 
 ### Tipografi
 
-Gunakan Poppins untuk seluruh teks. Skala yang ditentukan dalam `design.md`:
+Gunakan Helvetica Neue untuk heading dan Inter untuk teks isi/navigasi. Skala yang ditentukan dalam `design.md`:
 
 | Gaya | Ukuran | Weight | Line height | Letter spacing |
 |---|---:|---:|---:|---:|
@@ -99,23 +102,26 @@ Gunakan Poppins untuk seluruh teks. Skala yang ditentukan dalam `design.md`:
 ### Layout dan bentuk
 
 - Grid 12 kolom, gutter 24px, lebar maksimum 1280px.
-- Desktop: margin luar bingkai hero 40–64px dan border bingkai putih 16px.
-- Layar di bawah 768px: margin luar 12px dan border bingkai 8px.
-- Radius: bingkai hero 20px; panel/kartu 8px; tombol berbentuk pil 999px.
+- Desktop: margin luar panel hero 40–64px tanpa border putih.
+- Layar di bawah 768px: margin luar panel hero 12px tanpa border.
+- Setiap bagian mengisi tinggi viewport yang tersedia di bawah navbar tetap dan menjadi satu slide vertikal.
+- Radius: panel hero 20px; panel/kartu 8px; tombol berbentuk pil 999px.
 - Spasi: 4, 8, 16, 24, 40, 64, 96, dan 128px.
 
 ### Responsif
 
 - **≥1024px:** layout penuh, navigasi di tengah, foto hero sekitar 40% lebar dan menempel di kanan bawah.
 - **768–1023px:** navigasi menjadi menu; foto hero sekitar 50% lebar.
-- **<768px:** foto di atas dan teks di bawah; gunakan bingkai putih 8px serta margin luar 12px.
+- **<768px:** foto di atas dan teks di bawah; gunakan margin luar panel hero 12px tanpa border putih.
 - Semua bagian dan kontrol harus tetap dapat digunakan pada layar kecil.
 
 ### Motion dan aksesibilitas
 
-- Animasi hero: nama naik 24px sambil muncul selama 700ms, dengan timing `cubic-bezier(0.2, 0, 0, 1)`; foto muncul setelahnya.
-- Hover tombol dan kartu proyek: transisi 200ms dengan `ease-out`. Foto proyek berubah dari hitam-putih ke berwarna saat hover.
+- Gunakan GSAP untuk animasi hero bertahap, reveal judul/garis bagian saat discroll, serta animasi masuk navbar dan menu mobile.
+- Tombol menginversi warna saat hover dan fokus: pada latar gelap menjadi latar `paper-hover` dengan teks `ink`; pada latar terang menjadi latar `paper-hover` dengan teks `ink` dan border `ink`. Transisi warna 500ms dengan `cubic-bezier(0.23, 1, 0.32, 1)`.
+- Hover tombol juga memberi lift/scale ringan selama 200ms. Underline navbar membentang saat hover atau fokus.
 - Hormati `prefers-reduced-motion`.
+- Pada `prefers-reduced-motion`, nonaktifkan smooth scroll dan gunakan snap proximity agar perpindahan tidak dipaksakan.
 - Fokus keyboard harus terlihat dengan outline 2px dan offset 3px.
 - Area sentuh minimal 44×44px.
 - Semua foto memiliki alt text; semua kontrol harus dapat diakses melalui keyboard dan memiliki nama yang jelas.
@@ -135,6 +141,9 @@ Gunakan Poppins untuk seluruh teks. Skala yang ditentukan dalam `design.md`:
 - Dua proyek ditampilkan tanpa filter; setiap proyek mendukung gambar, judul, informasi, serta tautan opsional sesuai data yang tersedia.
 - Pengguna dapat mengganti bahasa melalui tombol navbar dan mengganti tema melalui toggle.
 - Tema awal adalah gelap; spesifikasi tema terang disepakati sebelum tampilannya diimplementasikan.
+- Latar bagian mengikuti urutan gelap/terang yang ditetapkan dan dimulai dari hero gelap.
+- Scroll vertikal dan tautan navbar berpindah per bagian dengan snap; navbar tetap tersedia.
+- Tombol menginversi warna saat hover/fokus dengan transisi yang menghormati `prefers-reduced-motion`.
 - Layout mengikuti breakpoint, grid, tipografi, bentuk, dan token tema gelap yang ditetapkan di atas.
 - Navigasi, toggle, tautan, dan tombol unduh dapat digunakan dengan keyboard; fokus terlihat dan target sentuh minimal 44×44px.
 - Animasi menghormati `prefers-reduced-motion`; kontras teks memenuhi minimal 4.5:1.
