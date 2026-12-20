@@ -4,7 +4,7 @@ Dokumen ini menjadi panduan pembuatan website portofolio Kelvin Ananda Mirden. R
 
 ## 1. Tujuan
 
-Membangun website portofolio personal yang menampilkan profil, keahlian, pendidikan, dua proyek, dan informasi kontak. Website harus mengikuti arah visual editorial monokrom di `design.md`, menyediakan konten dalam Bahasa Indonesia dan Inggris, serta mendukung tema gelap dan terang.
+Membangun website portofolio personal yang menampilkan profil, keahlian, pengalaman, pendidikan, dua proyek, dan informasi kontak. Website harus mengikuti arah visual editorial monokrom di `design.md`, menyediakan konten dalam Bahasa Indonesia dan Inggris, serta mendukung tema gelap dan terang.
 
 ## 2. Keputusan yang sudah ditetapkan
 
@@ -19,7 +19,7 @@ Membangun website portofolio personal yang menampilkan profil, keahlian, pendidi
 | Tema | Tersedia tema gelap dan terang; tema awal selalu gelap seperti `design.md` dan pilihan pengguna tidak disimpan. Tema terang mengikuti arah inversi monokrom; nilai token warna spesifik masih TBD. |
 | Profil hero | Nama: **Kelvin Ananda Mirden** |
 | Jabatan hero | Indonesia: **Mahasiswa Teknologi Rekayasa Internet**; English: **Undergraduate on Internet Engineering Technology** |
-| Urutan bagian | Hero, Tentang Saya, Keahlian, Pendidikan, Proyek/Portofolio, Kontak, CV/Resume |
+| Urutan bagian | Hero, Tentang Saya, Keahlian, Pengalaman, Proyek, Pendidikan, Kontak, CV/Resume |
 | Keahlian | Disajikan dalam bentuk card |
 | Proyek awal | Dua proyek |
 | Informasi proyek | Gambar, judul, informasi/ringkasan, serta tautan repo dan/atau website proyek yang opsional |
@@ -34,10 +34,14 @@ Website mencakup bagian-bagian berikut dalam urutan yang telah ditetapkan.
 1. **Hero** — menampilkan nama **Kelvin Ananda Mirden©** dan jabatan dalam bahasa yang dipilih. Simbol © mengikuti nama dengan ukuran yang sama seperti yang diarahkan `design.md`.
 2. **Tentang Saya** — isi dan panjang konten **TBD**.
 3. **Keahlian** — ditampilkan sebagai card; daftar keahlian dan pengelompokan **TBD**.
-4. **Pendidikan** — informasi pendidikan **TBD**.
-5. **Proyek/Portofolio** — menampilkan dua proyek. Setiap proyek dapat memuat gambar, judul, informasi/ringkasan, dan tautan repo atau website proyek. Tautan bersifat opsional.
-6. **Kontak** — tampilkan LinkedIn (`https://www.linkedin.com/in/kelvin-ananda-mirden-454320307/`), GitHub (`https://github.com/imkylevinn/`), dan Instagram (`https://www.instagram.com/kwlpinn._/`) dengan ikon masing-masing. Jangan tampilkan email.
-7. **CV/Resume** — sediakan aksi unduh CV. Berkas akan diberikan nanti; format dan lokasinya **TBD**. Sertakan footer dengan copyright dan tautan kembali ke hero pada slide ini.
+4. **Pengalaman** — section berada setelah Keahlian dan sebelum Proyek. Rincian pengalaman **belum diberikan (TBD)**.
+5. **Proyek** — menampilkan dua proyek. Setiap proyek dapat memuat gambar, judul, informasi/ringkasan, dan tautan repo atau website. Tautan bersifat opsional.
+6. **Pendidikan** — sudah diisi dengan data berikut:
+   - SMKN 1 Kota Kediri — Jurusan Teknik Jaringan Komputer dan Telekomunikasi.
+   - Politeknik Elektronika Negeri Surabaya — Program Studi Teknologi Rekayasa Internet.
+   Tahun pendidikan dan status (sedang berlangsung/lulus) belum diberikan dan tidak boleh diasumsikan.
+7. **Kontak** — tampilkan LinkedIn (`https://www.linkedin.com/in/kelvin-ananda-mirden-454320307/`), GitHub (`https://github.com/imkylevinn/`), dan Instagram (`https://www.instagram.com/kwlpinn._/`) dengan ikon masing-masing. Jangan tampilkan email.
+8. **CV/Resume** — sediakan aksi unduh CV. Berkas akan diberikan nanti; format dan lokasinya **TBD**. Sertakan footer dengan copyright dan tautan kembali ke hero pada slide ini.
 
 ### Foto dan aset
 
@@ -66,7 +70,7 @@ Tampilan dasar mengikuti `design.md`:
 - Beri ruang kosong yang lega dan satu fokus utama per layar.
 - Panel hero membulat tanpa border putih; hindari bayangan.
 - Gunakan Helvetica Neue untuk heading, Inter untuk teks isi, dan IBM Plex Mono untuk label, navigasi, serta tombol.
-- Urutan latar bagian: Hero gelap → Tentang Saya terang → Keahlian gelap → Pendidikan terang → Proyek gelap → Kontak terang → CV/Resume gelap.
+- Urutan latar bagian: Hero gelap → Tentang Saya terang → Keahlian gelap → Pengalaman terang → Proyek gelap → Pendidikan terang → Kontak gelap → CV/Resume terang.
 - Foto hero menyatu dengan latar gelap dan tidak boleh tertutup teks.
 - Bahasa editorial ringkas, lugas, dan menghindari klise pemasaran.
 
@@ -161,12 +165,14 @@ Gunakan Helvetica Neue untuk heading, Inter untuk teks isi, dan IBM Plex Mono un
 | Apakah pilihan tema disimpan saat pengguna kembali | Tidak; selalu mulai dari tema gelap |
 | Bahasa awal saat halaman dibuka | Bahasa Indonesia |
 | Penyimpanan bahasa pilihan | Tidak; kembali ke Bahasa Indonesia saat halaman dibuka ulang |
-| Urutan bagian halaman | Hero → Tentang Saya → Keahlian → Pendidikan → Proyek/Portofolio → Kontak → CV/Resume |
+| Urutan bagian halaman | Hero → Tentang Saya → Keahlian → Pengalaman → Proyek → Pendidikan → Kontak → CV/Resume |
 | Bentuk nama hero | Kelvin Ananda Mirden© |
 | Foto potret | Akan diberikan nanti |
 | Perlakuan sebelum foto tersedia | Gunakan placeholder netral |
 | Alt text foto | TBD sampai foto tersedia |
-| Konten Tentang Saya, daftar keahlian, dan informasi pendidikan | TBD |
+| Konten Tentang Saya dan daftar keahlian | TBD; belum diberikan |
+| Pengalaman | Section ditambahkan setelah Keahlian; isi/detail pengalaman belum diberikan (TBD). |
+| Pendidikan | Sebagian terisi: dua institusi dan program studi sudah diberikan. Tahun pendidikan serta status (sedang berlangsung/lulus) masih TBD. |
 | Data dan gambar untuk dua proyek; perilaku jika URL website proyek tidak tersedia | TBD |
 | Tab tujuan tautan proyek | Tab baru |
 | Tampilan proyek tanpa URL website | Card tetap ditampilkan tanpa tautan |

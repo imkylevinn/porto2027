@@ -3,6 +3,7 @@ import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import ContactSection from './components/ContactSection'
+import EducationSection from './components/EducationSection'
 import Hero from './components/Hero'
 import SiteFooter from './components/SiteFooter'
 import SiteHeader from './components/SiteHeader'
@@ -13,8 +14,9 @@ gsap.registerPlugin(ScrollTrigger)
 const sectionIds: SectionId[] = [
   'about',
   'skills',
-  'education',
+  'experience',
   'projects',
+  'education',
   'contact',
   'resume',
 ]
@@ -102,7 +104,6 @@ function App() {
           if (sectionId === 'contact') {
             return <ContactSection key={sectionId} language={language} />
           }
-
           const sectionContent = (
             <div className="portfolio-grid">
               <h2
@@ -114,8 +115,17 @@ function App() {
                 {translations[language].sections[sectionId]}
               </h2>
               <span className="section-rule col-span-12" aria-hidden="true" />
+              {sectionId === 'experience' && (
+                <p className="col-span-12 font-light text-body-lg">
+                  {translations[language].experiencePlaceholder}
+                </p>
+              )}
             </div>
           )
+
+          if (sectionId === 'education') {
+            return <EducationSection key={sectionId} language={language} />
+          }
 
           return (
             <section

@@ -84,7 +84,7 @@ export default function ContactSection({ language }: ContactSectionProps) {
 
   return (
     <section
-      className="contact-section section-light"
+      className="contact-section section-dark"
       id="contact"
       data-reveal
       aria-labelledby="contact-heading"
@@ -92,7 +92,7 @@ export default function ContactSection({ language }: ContactSectionProps) {
     >
       <div className="portfolio-grid">
         <h2
-          className="section-heading col-span-12 font-medium text-headline-lg-mobile text-on-paper md:text-headline-lg"
+          className="section-heading col-span-12 font-medium text-headline-lg-mobile text-on-ink md:text-headline-lg"
           id="contact-heading"
         >
           {translations[language].sections.contact}
@@ -102,7 +102,7 @@ export default function ContactSection({ language }: ContactSectionProps) {
           {contactLinks.map((link) => (
             <li key={link.label}>
               <a
-                className="button-invert button-invert-on-paper inline-flex min-h-[44px] items-center justify-center gap-sm rounded-none border border-ink bg-ink px-lg font-mono text-label-sm uppercase tracking-[0.12em] text-on-ink"
+                className="button-invert inline-flex min-h-[44px] items-center justify-center gap-sm rounded-none border border-paper bg-paper px-lg font-mono text-label-sm uppercase tracking-[0.12em] text-on-paper"
                 href={link.href}
                 onMouseEnter={(event) => animateHover(event.currentTarget, -3)}
                 onMouseLeave={(event) => animateHover(event.currentTarget, 0)}

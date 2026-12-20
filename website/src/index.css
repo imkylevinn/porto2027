@@ -221,6 +221,15 @@ body {
   text-transform: uppercase;
 }
 
+.section-light .site-footer {
+  border-color: var(--color-ink);
+}
+
+.section-light .site-footer p,
+.section-light .site-footer a {
+  color: var(--color-ink);
+}
+
 .nav-link-underline {
   position: absolute;
   right: var(--spacing-md);
@@ -260,6 +269,35 @@ body {
   place-items: center;
   scroll-snap-align: start;
   scroll-snap-stop: always;
+}
+
+.education-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--color-ink);
+}
+
+.education-item {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: var(--spacing-lg);
+  padding-block: var(--spacing-xl);
+  border-bottom: 1px solid var(--color-ink);
+}
+
+.education-index {
+  padding-top: 4px;
+}
+
+.education-details {
+  display: grid;
+  gap: var(--spacing-sm);
+}
+
+.education-details h3,
+.education-details p {
+  margin: 0;
 }
 
 @media (min-width: 768px) and (max-width: 1023px) {

@@ -9,9 +9,9 @@ Checklist implementasi berdasarkan [`requirement.md`](./requirement.md) dan [`de
 - [x] Tentukan apakah pilihan tema perlu disimpan setelah halaman ditutup (tidak; selalu mulai dari tema gelap).
 - [x] Tentukan bahasa awal halaman (Bahasa Indonesia).
 - [x] Konfirmasi tampilan nama hero dan penggunaan simbol `©` (Kelvin Ananda Mirden©).
-- [x] Tentukan urutan bagian halaman (Hero → Tentang → Keahlian → Pendidikan → Proyek → Kontak → CV).
+- [x] Tentukan urutan bagian halaman (Hero → Tentang → Keahlian → Pengalaman → Proyek → Pendidikan → Kontak → CV).
 - [x] Putuskan perlakuan foto hero sementara (gunakan placeholder netral); foto dan alt text akan disiapkan setelah aset tersedia.
-- [ ] Siapkan konten Tentang Saya, daftar keahlian, dan informasi pendidikan (saat ini TBD); versi Inggris diterjemahkan setelah konten Indonesia disetujui.
+- [ ] Siapkan konten Tentang Saya dan daftar keahlian (saat ini TBD); lengkapi tahun dan status pendidikan yang belum diberikan. Versi Inggris diterjemahkan setelah konten Indonesia disetujui.
 - [ ] Siapkan data dua proyek: gambar, judul, deskripsi/informasi, URL repo opsional, dan URL website opsional (belum diberikan; TBD).
 - [x] Tentukan perilaku tautan proyek (tab baru; tanpa URL website, card tetap tampil tanpa tautan).
 - [x] Tentukan metode dan detail kontak yang boleh dipublikasikan (LinkedIn dan GitHub; email tidak ditampilkan).
@@ -41,8 +41,9 @@ Checklist implementasi berdasarkan [`requirement.md`](./requirement.md) dan [`de
 - [x] Terapkan treatment nama **Kelvin Ananda Mirden©**.
 - [x] Buat section Tentang Saya; konten masih TBD.
 - [ ] Buat bagian Keahlian dalam bentuk card (menunggu daftar keahlian; saat ini TBD).
-- [x] Buat section Pendidikan; detail konten tetap TBD.
+- [x] Buat section Pengalaman; konten/detail belum diberikan dan tetap TBD.
 - [ ] Buat bagian Proyek/Portofolio untuk dua proyek, tanpa filter (menunggu data kedua proyek; saat ini TBD).
+- [x] Buat section Pendidikan dengan dua institusi dan program studi yang diberikan (tahun dan status pendidikan masih TBD).
 - [x] Buat bagian Kontak hanya dengan informasi yang telah disetujui untuk dipublikasikan (LinkedIn dan GitHub saja).
 - [ ] Buat bagian CV/Resume dengan aksi unduh yang mengarah ke berkas final.
 - [ ] Gunakan konten Bahasa Indonesia dan Inggris untuk seluruh bagian.

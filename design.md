@@ -46,10 +46,11 @@ Latar berganti terang dan gelap per bagian, dimulai dari hero gelap. Setiap bagi
 1. Hero — `ink`
 2. Tentang Saya — `paper`
 3. Keahlian — `ink`
-4. Pendidikan — `paper`
+4. Pengalaman — `paper`
 5. Proyek — `ink`
-6. Kontak — `paper`
-7. CV/Resume — `ink`
+6. Pendidikan — `paper`
+7. Kontak — `ink`
+8. CV/Resume — `paper`
 
 Teks memakai `on-ink` di bidang gelap dan `on-paper` di bidang terang. Pola ini adalah ritme permukaan dalam satu halaman, bukan toggle tema.
 Slide dengan konten yang melebihi tinggi viewport tetap dapat digulir sampai akhir sebelum snap ke bagian berikutnya.

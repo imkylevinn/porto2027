@@ -6,8 +6,9 @@ import { translations, type Language, type SectionId } from '../i18n'
 const navigationIds: SectionId[] = [
   'about',
   'skills',
-  'education',
+  'experience',
   'projects',
+  'education',
   'contact',
   'resume',
 ]

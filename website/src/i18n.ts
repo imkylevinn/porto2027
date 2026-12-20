@@ -3,8 +3,9 @@ export type Language = 'id' | 'en'
 export type SectionId =
   | 'about'
   | 'skills'
-  | 'education'
+  | 'experience'
   | 'projects'
+  | 'education'
   | 'contact'
   | 'resume'
 
@@ -21,11 +22,23 @@ export const translations = {
     sections: {
       about: 'Tentang Saya',
       skills: 'Keahlian',
+      experience: 'Pengalaman',
       education: 'Pendidikan',
       projects: 'Proyek',
       contact: 'Kontak',
       resume: 'CV/Resume',
     },
+    experiencePlaceholder: 'Detail pengalaman belum diberikan.',
+    educationItems: [
+      {
+        institution: 'SMKN 1 Kota Kediri',
+        program: 'Jurusan Teknik Jaringan Komputer dan Telekomunikasi',
+      },
+      {
+        institution: 'Politeknik Elektronika Negeri Surabaya',
+        program: 'Prodi Teknologi Rekayasa Internet',
+      },
+    ],
   },
   en: {
     navigationLabel: 'Main navigation',
@@ -39,11 +52,23 @@ export const translations = {
     sections: {
       about: 'About Me',
       skills: 'Skills',
+      experience: 'Experience',
       education: 'Education',
       projects: 'Projects',
       contact: 'Contact',
       resume: 'Resume',
     },
+    experiencePlaceholder: 'Experience details have not been provided yet.',
+    educationItems: [
+      {
+        institution: 'SMKN 1 Kota Kediri',
+        program: 'Computer Network and Telecommunications Engineering',
+      },
+      {
+        institution: 'Politeknik Elektronika Negeri Surabaya',
+        program: 'Internet Engineering Technology',
+      },
+    ],
   },
 } satisfies Record<Language, {
   navigationLabel: string
@@ -54,5 +79,7 @@ export const translations = {
   backToTop: string
   heroTitle: string
   portraitPlaceholder: string
+  experiencePlaceholder: string
   sections: Record<SectionId, string>
+  educationItems: { institution: string; program: string }[]
 }>
