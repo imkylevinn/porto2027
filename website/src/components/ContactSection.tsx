@@ -2,65 +2,9 @@ import { useRef } from 'react'
 import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
 import { translations, type Language } from '../i18n'
-
-type SocialPlatform = 'linkedin' | 'github' | 'instagram'
-
-const contactLinks = [
-  {
-    label: 'LinkedIn',
-    href: 'https://www.linkedin.com/in/kelvin-ananda-mirden-454320307/',
-    platform: 'linkedin',
-  },
-  {
-    label: 'GitHub',
-    href: 'https://github.com/imkylevinn/',
-    platform: 'github',
-  },
-  {
-    label: 'Instagram',
-    href: 'https://www.instagram.com/kwlpinn._/',
-    platform: 'instagram',
-  },
-] satisfies { label: string; href: string; platform: SocialPlatform }[]
-
-function SocialIcon({ platform }: { platform: SocialPlatform }) {
-  const iconProps = {
-    className: 'size-4 shrink-0',
-    viewBox: '0 0 24 24',
-    fill: 'none',
-    stroke: 'currentColor',
-    strokeWidth: 1.75,
-    strokeLinecap: 'round' as const,
-    strokeLinejoin: 'round' as const,
-    'aria-hidden': true as const,
-    focusable: false as const,
-  }
-
-  if (platform === 'linkedin') {
-    return (
-      <svg {...iconProps}>
-        <rect x="3" y="3" width="18" height="18" rx="2" />
-        <path d="M8 11v5M8 8h.01M12 16v-3a2 2 0 0 1 4 0v3" />
-      </svg>
-    )
-  }
-
-  if (platform === 'github') {
-    return (
-      <svg {...iconProps}>
-        <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
-      </svg>
-    )
-  }
-
-  return (
-    <svg {...iconProps}>
-      <rect x="3" y="3" width="18" height="18" rx="5" />
-      <circle cx="12" cy="12" r="4" />
-      <circle cx="17.5" cy="6.5" r=".5" />
-    </svg>
-  )
-}
+import SiteFooter from './SiteFooter'
+import SocialIcon from './SocialIcon'
+import socialLinks from './socialLinks'
 
 type ContactSectionProps = {
   language: Language
@@ -69,6 +13,7 @@ type ContactSectionProps = {
 export default function ContactSection({ language }: ContactSectionProps) {
   const sectionRef = useRef<HTMLElement>(null)
   const { contextSafe } = useGSAP({ scope: sectionRef })
+  const formContent = translations[language].contactForm
 
   const animateHover = contextSafe((element: HTMLElement, y: number) => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
@@ -84,7 +29,7 @@ export default function ContactSection({ language }: ContactSectionProps) {
 
   return (
     <section
-      className="contact-section section-dark"
+      className="contact-section section-light"
       id="contact"
       data-reveal
       aria-labelledby="contact-heading"
@@ -92,28 +37,91 @@ export default function ContactSection({ language }: ContactSectionProps) {
     >
       <div className="portfolio-grid">
         <h2
-          className="section-heading col-span-12 font-medium text-headline-lg-mobile text-on-ink md:text-headline-lg"
+          className="section-heading col-span-12 font-medium text-headline-lg-mobile text-on-paper md:text-headline-lg"
           id="contact-heading"
         >
           {translations[language].sections.contact}
         </h2>
         <span className="section-rule col-span-12" aria-hidden="true" />
-        <ul className="col-span-12 flex flex-wrap gap-md">
-          {contactLinks.map((link) => (
-            <li key={link.label}>
-              <a
-                className="button-invert inline-flex min-h-[44px] items-center justify-center gap-sm rounded-none border border-paper bg-paper px-lg font-mono text-label-sm uppercase tracking-[0.12em] text-on-paper"
-                href={link.href}
-                onMouseEnter={(event) => animateHover(event.currentTarget, -3)}
-                onMouseLeave={(event) => animateHover(event.currentTarget, 0)}
-              >
-                <SocialIcon platform={link.platform} />
-                {link.label}
-              </a>
-            </li>
-          ))}
-        </ul>
       </div>
+      <div className="contact-content">
+        <form
+          className="contact-form"
+          onSubmit={(event) => event.preventDefault()}
+          aria-label={translations[language].sections.contact}
+          aria-describedby="contact-form-status"
+        >
+          <div className="contact-form-fields">
+            <div className="contact-form-field" data-reveal-item>
+              <label htmlFor="contact-name">{formContent.name}</label>
+              <input
+                autoComplete="name"
+                id="contact-name"
+                name="name"
+                required
+                type="text"
+              />
+            </div>
+            <div className="contact-form-field" data-reveal-item>
+              <label htmlFor="contact-email">{formContent.email}</label>
+              <input
+                autoComplete="email"
+                id="contact-email"
+                name="email"
+                required
+                type="email"
+              />
+            </div>
+            <div className="contact-form-field" data-reveal-item>
+              <label htmlFor="contact-subject">{formContent.subject}</label>
+              <input id="contact-subject" name="subject" required type="text" />
+            </div>
+            <div className="contact-form-field" data-reveal-item>
+              <label htmlFor="contact-message">{formContent.message}</label>
+              <textarea
+                id="contact-message"
+                name="message"
+                required
+                rows={5}
+              />
+            </div>
+          </div>
+          <div className="contact-form-actions" data-reveal-item>
+            <button
+              className="button-invert button-invert-on-paper inline-flex min-h-[44px] w-fit items-center justify-center border border-ink bg-ink px-lg font-mono text-label-sm uppercase tracking-[0.12em] text-on-ink disabled:cursor-not-allowed disabled:opacity-70"
+              type="button"
+              disabled
+              aria-describedby="contact-form-status"
+            >
+              {formContent.send}
+            </button>
+            <p className="contact-form-status" id="contact-form-status">
+              {formContent.unavailable}
+            </p>
+          </div>
+        </form>
+        <div className="contact-social-block">
+          <p className="contact-social-heading" data-reveal-item>
+            {formContent.socialLinksHeading}
+          </p>
+          <ul className="contact-social flex flex-wrap gap-md">
+            {socialLinks.map((link) => (
+              <li key={link.label}>
+                <a
+                  className="button-invert button-invert-on-paper inline-flex min-h-[44px] items-center justify-center gap-sm rounded-none border border-ink bg-ink px-lg font-mono text-label-sm uppercase tracking-[0.12em] text-on-ink"
+                  href={link.href}
+                  onMouseEnter={(event) => animateHover(event.currentTarget, -3)}
+                  onMouseLeave={(event) => animateHover(event.currentTarget, 0)}
+                >
+                  <SocialIcon platform={link.platform} />
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      <SiteFooter language={language} />
     </section>
   )
 }

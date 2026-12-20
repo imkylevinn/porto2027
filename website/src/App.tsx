@@ -5,20 +5,17 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import ContactSection from './components/ContactSection'
 import EducationSection from './components/EducationSection'
 import Hero from './components/Hero'
-import SiteFooter from './components/SiteFooter'
 import SiteHeader from './components/SiteHeader'
 import { translations, type Language, type SectionId } from './i18n'
 
 gsap.registerPlugin(ScrollTrigger)
 
 const sectionIds: SectionId[] = [
-  'about',
   'skills',
   'experience',
   'projects',
   'education',
   'contact',
-  'resume',
 ]
 
 function App() {
@@ -31,23 +28,25 @@ function App() {
         gsap.utils.toArray<HTMLElement>('[data-reveal]').forEach((section) => {
           const heading = section.querySelector('h2')
           const rule = section.querySelector('.section-rule')
-          const links = gsap.utils.toArray<HTMLElement>('ul > li', section)
+          const revealItems = gsap.utils.toArray<HTMLElement>(
+            'ul > li, ol > li, [data-reveal-item]',
+            section,
+          )
           const timeline = gsap.timeline({
             scrollTrigger: {
               trigger: section,
               start: 'top 82%',
               end: () =>
                 `bottom top+=${document.querySelector('header')?.getBoundingClientRect().height ?? 0}px`,
-              toggleActions: 'play none restart reset',
+              toggleActions: 'play none restart none',
             },
           })
 
           if (heading) {
             timeline.fromTo(
               heading,
-              { autoAlpha: 0, y: 32 },
+              { y: 32 },
               {
-                autoAlpha: 1,
                 y: 0,
                 duration: 0.8,
                 ease: 'power3.out',
@@ -64,12 +63,11 @@ function App() {
             )
           }
 
-          if (links.length > 0) {
+          if (revealItems.length > 0) {
             timeline.fromTo(
-              links,
-              { autoAlpha: 0, y: 18 },
+              revealItems,
+              { y: 18 },
               {
-                autoAlpha: 1,
                 y: 0,
                 duration: 0.55,
                 stagger: 0.12,
@@ -116,7 +114,7 @@ function App() {
               </h2>
               <span className="section-rule col-span-12" aria-hidden="true" />
               {sectionId === 'experience' && (
-                <p className="col-span-12 font-light text-body-lg">
+                <p className="col-span-12 font-light text-body-lg" data-reveal-item>
                   {translations[language].experiencePlaceholder}
                 </p>
               )}
@@ -137,14 +135,7 @@ function App() {
               data-reveal
               aria-labelledby={`${sectionId}-heading`}
             >
-              {sectionId === 'resume' ? (
-                <div className="resume-section-content">
-                  {sectionContent}
-                  <SiteFooter language={language} />
-                </div>
-              ) : (
-                sectionContent
-              )}
+              {sectionContent}
             </section>
           )
         })}

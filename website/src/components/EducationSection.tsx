@@ -9,14 +9,14 @@ export default function EducationSection({ language }: EducationSectionProps) {
 
   return (
     <section
-      className="portfolio-section section-light"
+      className="portfolio-section section-dark"
       id="education"
       data-reveal
       aria-labelledby="education-heading"
     >
       <div className="portfolio-grid">
         <h2
-          className="section-heading col-span-12 font-medium text-headline-lg-mobile text-on-paper md:text-headline-lg"
+          className="section-heading col-span-12 font-medium text-headline-lg-mobile text-on-ink md:text-headline-lg"
           id="education-heading"
         >
           {translations[language].sections.education}
@@ -26,16 +26,16 @@ export default function EducationSection({ language }: EducationSectionProps) {
           {educationItems.map((item, index) => (
             <li className="education-item" key={item.institution}>
               <span
-                className="education-index font-mono text-label-sm text-on-paper"
+                className="education-index font-mono text-label-sm text-on-ink"
                 aria-hidden="true"
               >
                 {String(index + 1).padStart(2, '0')}
               </span>
               <div className="education-details">
-                <h3 className="font-medium text-headline-md text-on-paper">
+                <h3 className="font-medium text-headline-md text-on-ink">
                   {item.institution}
                 </h3>
-                <p className="font-light text-body-lg text-on-paper">
+                <p className="font-light text-body-lg text-on-ink">
                   {item.program}
                 </p>
               </div>

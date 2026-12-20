@@ -6,7 +6,7 @@ type SiteFooterProps = {
 
 export default function SiteFooter({ language }: SiteFooterProps) {
   return (
-    <footer className="site-footer">
+    <footer className="site-footer" data-reveal-item>
       <p>© Kelvin Ananda Mirden</p>
       <a href="#hero">{translations[language].backToTop}</a>
     </footer>

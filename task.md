@@ -9,13 +9,13 @@ Checklist implementasi berdasarkan [`requirement.md`](./requirement.md) dan [`de
 - [x] Tentukan apakah pilihan tema perlu disimpan setelah halaman ditutup (tidak; selalu mulai dari tema gelap).
 - [x] Tentukan bahasa awal halaman (Bahasa Indonesia).
 - [x] Konfirmasi tampilan nama hero dan penggunaan simbol `©` (Kelvin Ananda Mirden©).
-- [x] Tentukan urutan bagian halaman (Hero → Tentang → Keahlian → Pengalaman → Proyek → Pendidikan → Kontak → CV).
+- [x] Tentukan urutan bagian halaman (Hero → Keahlian → Pengalaman → Proyek → Pendidikan → Kontak); ringkasan profil dan tombol CV ada di Hero.
 - [x] Putuskan perlakuan foto hero sementara (gunakan placeholder netral); foto dan alt text akan disiapkan setelah aset tersedia.
-- [ ] Siapkan konten Tentang Saya dan daftar keahlian (saat ini TBD); lengkapi tahun dan status pendidikan yang belum diberikan. Versi Inggris diterjemahkan setelah konten Indonesia disetujui.
+- [ ] Siapkan daftar keahlian (saat ini TBD) dan lengkapi tahun serta status pendidikan yang belum diberikan.
 - [ ] Siapkan data dua proyek: gambar, judul, deskripsi/informasi, URL repo opsional, dan URL website opsional (belum diberikan; TBD).
 - [x] Tentukan perilaku tautan proyek (tab baru; tanpa URL website, card tetap tampil tanpa tautan).
-- [x] Tentukan metode dan detail kontak yang boleh dipublikasikan (LinkedIn dan GitHub; email tidak ditampilkan).
-- [ ] Siapkan berkas CV final dan tentukan format/lokasinya (akan diberikan nanti; format/lokasi TBD).
+- [x] Tentukan kanal kontak yang ditampilkan (form kontak, LinkedIn, GitHub, dan Instagram; alamat email penerima tidak dipublikasikan).
+- [ ] Siapkan berkas CV final dan tentukan format/lokasinya (akan diberikan nanti; tombol unduh di Hero saat ini nonaktif).
 - [x] Tentukan cara menangani komponen yang dirujuk `design.md` (buat komponen React langsung berdasarkan design.md).
 - [ ] Tentukan hosting dan domain (masih TBD; putuskan sebelum deployment).
 
@@ -37,15 +37,15 @@ Checklist implementasi berdasarkan [`requirement.md`](./requirement.md) dan [`de
 ## 4. Bangun struktur halaman
 
 - [x] Buat navigasi responsif ke bagian-bagian halaman yang disepakati.
-- [x] Buat hero dengan nama dan jabatan yang telah diberikan.
+- [x] Buat hero dengan nama, jabatan, ringkasan profil, tombol CV, dan ikon media sosial.
 - [x] Terapkan treatment nama **Kelvin Ananda Mirden©**.
-- [x] Buat section Tentang Saya; konten masih TBD.
+- [x] Pindahkan ringkasan profil ke Hero dan hapus section Tentang Saya kosong.
 - [ ] Buat bagian Keahlian dalam bentuk card (menunggu daftar keahlian; saat ini TBD).
 - [x] Buat section Pengalaman; konten/detail belum diberikan dan tetap TBD.
 - [ ] Buat bagian Proyek/Portofolio untuk dua proyek, tanpa filter (menunggu data kedua proyek; saat ini TBD).
 - [x] Buat section Pendidikan dengan dua institusi dan program studi yang diberikan (tahun dan status pendidikan masih TBD).
-- [x] Buat bagian Kontak hanya dengan informasi yang telah disetujui untuk dipublikasikan (LinkedIn dan GitHub saja).
-- [ ] Buat bagian CV/Resume dengan aksi unduh yang mengarah ke berkas final.
+- [x] Buat form UI Kontak dengan nama, email balasan, subjek, pesan, serta tautan sosial; pengiriman menunggu tujuan yang disetujui.
+- [x] Tempatkan tombol unduh CV di Hero; aktifkan setelah berkas final tersedia.
 - [ ] Gunakan konten Bahasa Indonesia dan Inggris untuk seluruh bagian.
 - [ ] Tambahkan foto/aset yang telah disediakan beserta alt text yang sesuai.
 
@@ -53,10 +53,14 @@ Checklist implementasi berdasarkan [`requirement.md`](./requirement.md) dan [`de
 
 - [x] Tambahkan tombol bahasa di navbar untuk mengganti Bahasa Indonesia dan Inggris.
 - [ ] Tambahkan toggle tema dengan tema gelap sebagai tema awal (tertunda; token tema terang belum disepakati).
+- [x] Terapkan efek invert hover/fokus pada semua tombol dan tautan sosial yang ditata sebagai tombol.
 - [x] Tambahkan menu navigasi yang sesuai untuk tampilan tablet dan mobile.
 - [ ] Hubungkan tautan website proyek dan repo sesuai data serta perilaku yang telah dikonfirmasi.
-- [ ] Hubungkan tombol unduh CV ke berkas final.
-- [ ] Tambahkan animasi hero 700ms dan transisi hover 200ms sesuai `design.md` (reveal hero selesai; hover kartu proyek menunggu kartu tersedia).
+- [ ] Hubungkan tombol unduh CV di Hero ke berkas final.
+- [ ] Tentukan dan implementasikan tujuan pengiriman form kontak; tombol kirim tetap nonaktif hingga tujuan disepakati.
+- [x] Terapkan reveal GSAP berulang pada judul dan semua konten/item section, termasuk CTA Hero, field kontak, item pendidikan, serta footer.
+- [x] Beri jarak yang cukup antara tautan sosial dan footer Kontak.
+- [ ] Tambahkan transisi hover ringan ke kartu proyek setelah card proyek tersedia.
 - [x] Pastikan animasi yang sudah diterapkan mematuhi `prefers-reduced-motion`.
 
 ## 6. Validasi responsif dan aksesibilitas

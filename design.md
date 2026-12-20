@@ -44,17 +44,15 @@ colors:
 Latar berganti terang dan gelap per bagian, dimulai dari hero gelap. Setiap bagian menjadi satu slide vertikal dengan scroll snap; navbar tetap menempel di bagian atas.
 
 1. Hero — `ink`
-2. Tentang Saya — `paper`
-3. Keahlian — `ink`
-4. Pengalaman — `paper`
-5. Proyek — `ink`
-6. Pendidikan — `paper`
-7. Kontak — `ink`
-8. CV/Resume — `paper`
+2. Keahlian — `paper`
+3. Pengalaman — `ink`
+4. Proyek — `paper`
+5. Pendidikan — `ink`
+6. Kontak — `paper`
 
 Teks memakai `on-ink` di bidang gelap dan `on-paper` di bidang terang. Pola ini adalah ritme permukaan dalam satu halaman, bukan toggle tema.
 Slide dengan konten yang melebihi tinggi viewport tetap dapat digulir sampai akhir sebelum snap ke bagian berikutnya.
-Footer ditempatkan di bagian bawah slide CV/Resume agar tidak menambah slide tersendiri.
+Tombol unduh CV berada di Hero. Footer ditempatkan di bagian bawah slide Kontak.
 
 ## Typography
 
@@ -120,7 +118,7 @@ typography:
 
 ## Layout & Spacing
 
-Menggunakan grid 12 kolom dengan gutter 24px dan lebar maksimum 1280px. Panel hero tanpa border putih, dengan margin luar 40–64px pada desktop dan 12px pada layar < 768px.
+Menggunakan grid 12 kolom dengan gutter 24px dan lebar maksimum 1280px. Panel hero tanpa border putih, dengan margin luar 40–64px pada desktop dan 12px pada layar < 768px. Konten dimulai dekat bagian atas panel; foto hero di sisi kanan disejajarkan ke tengah blok konten secara vertikal.
 
 Penyesuaian responsif:
 - `>= 1024px`: Tata letak penuh, navigasi di tengah, foto hero ±40% lebar menempel di kanan bawah.
@@ -162,11 +160,11 @@ rounded:
 ## Motion & Micro-interaction
 
 Gerakan memakai GSAP, bersifat halus, tenang, dan selalu menghormati `prefers-reduced-motion`.
-- Saat halaman dimuat: judul hero naik 36px dan muncul selama 850ms; subjudul menyusul, lalu placeholder foto memudar sambil scale dari 1.04 ke 1.
-- Saat bagian masuk viewport: heading naik 32px sambil muncul; garis bagian membentang dan tautan kontak masuk berurutan.
+- Saat halaman dimuat: judul hero naik 36px selama 850ms; subjudul menyusul, lalu placeholder foto scale dari 1.04 ke 1. Teks tetap terlihat sebelum dan selama animasi.
+- Saat bagian masuk viewport: heading naik 32px; garis bagian membentang; seluruh konten dan item yang tersedia, termasuk daftar, teks, field form, tautan, dan footer, masuk berurutan. Jangan menyetel opacity/visibility teks menjadi tersembunyi; konten harus tetap terbaca bahkan jika animasi belum berjalan atau section ditinggalkan.
 - Animasi hero dan bagian diulang setiap kali slide dimasuki kembali, termasuk ketika pengguna kembali ke slide sebelumnya.
 - Navbar masuk dengan stagger; menu mobile turun dan itemnya masuk berurutan.
-- Tombol menginversi warna saat hover/fokus ke `paper-hover` (`#E5E5E5`) dengan teks `ink` selama 500ms menggunakan timing `cubic-bezier(0.23, 1, 0.32, 1)`. Pada bidang terang, pertahankan border `ink`.
+- Semua tombol dan tautan yang ditata sebagai tombol menginversi warna saat hover/fokus ke `paper-hover` (`#E5E5E5`) dengan teks `ink` selama 500ms menggunakan timing `cubic-bezier(0.23, 1, 0.32, 1)`. Pada bidang terang, pertahankan border `ink`. Ini berlaku untuk kontrol bahasa/menu, tombol unduh CV, tombol kirim pesan, serta tautan sosial bergaya tombol.
 - Tombol dan tautan juga mendapat lift/scale ringan selama 200ms.
 - Underline navbar membentang saat hover/fokus dengan GSAP.
 - Dalam mode reduced motion, animasi GSAP dan transisi warna dinonaktifkan; keadaan hover/fokus tetap terlihat tanpa animasi.
@@ -209,7 +207,7 @@ Component implementations live as individual HTML sticker sheet files in
 **Lakukan:**
 - Biarkan nama mendominasi layar hero.
 - Jaga palet monokrom murni (`ink`, `surface`, `line`, `paper`, `mist`, `ash`).
-- Pertahankan urutan bidang gelap/terang dari hero hingga CV/Resume.
+- Pertahankan urutan bidang gelap/terang dari Hero hingga Kontak; tombol unduh CV menjadi aksi di Hero, bukan section tersendiri.
 - Pastikan tombol membalik warna dengan kontras yang sesuai pada bidang gelap maupun terang.
 - Gunakan foto berkualitas tinggi dengan peleburan tepi yang halus ke latar gelap dan teks alternatif pada semua foto.
 

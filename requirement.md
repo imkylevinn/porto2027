@@ -19,29 +19,28 @@ Membangun website portofolio personal yang menampilkan profil, keahlian, pengala
 | Tema | Tersedia tema gelap dan terang; tema awal selalu gelap seperti `design.md` dan pilihan pengguna tidak disimpan. Tema terang mengikuti arah inversi monokrom; nilai token warna spesifik masih TBD. |
 | Profil hero | Nama: **Kelvin Ananda Mirden** |
 | Jabatan hero | Indonesia: **Mahasiswa Teknologi Rekayasa Internet**; English: **Undergraduate on Internet Engineering Technology** |
-| Urutan bagian | Hero, Tentang Saya, Keahlian, Pengalaman, Proyek, Pendidikan, Kontak, CV/Resume |
+| Urutan bagian | Hero, Keahlian, Pengalaman, Proyek, Pendidikan, Kontak; ringkasan profil berada di Hero |
+| Aksi CV | Tombol unduh CV berada di Hero; berkas final belum diberikan |
 | Keahlian | Disajikan dalam bentuk card |
 | Proyek awal | Dua proyek |
 | Informasi proyek | Gambar, judul, informasi/ringkasan, serta tautan repo dan/atau website proyek yang opsional |
 | Aksi proyek | Tautan proyek mengarah langsung ke website proyek jika tersedia |
 | Filter proyek | Tidak diperlukan untuk versi awal |
-| Fitur | Slider vertikal per bagian, navigasi antarbagian, unduh CV, detail/tautan proyek, animasi/transisi, toggle tema, dan tombol bahasa |
+| Fitur | Slider vertikal per bagian, navigasi antarbagian, form kontak, unduh CV di Hero, detail/tautan proyek, animasi/transisi, toggle tema, dan tombol bahasa |
 
 ## 3. Struktur dan konten
 
 Website mencakup bagian-bagian berikut dalam urutan yang telah ditetapkan.
 
-1. **Hero** — menampilkan nama **Kelvin Ananda Mirden©** dan jabatan dalam bahasa yang dipilih. Simbol © mengikuti nama dengan ukuran yang sama seperti yang diarahkan `design.md`.
-2. **Tentang Saya** — isi dan panjang konten **TBD**.
-3. **Keahlian** — ditampilkan sebagai card; daftar keahlian dan pengelompokan **TBD**.
-4. **Pengalaman** — section berada setelah Keahlian dan sebelum Proyek. Rincian pengalaman **belum diberikan (TBD)**.
-5. **Proyek** — menampilkan dua proyek. Setiap proyek dapat memuat gambar, judul, informasi/ringkasan, dan tautan repo atau website. Tautan bersifat opsional.
-6. **Pendidikan** — sudah diisi dengan data berikut:
+1. **Hero** — menampilkan nama **Kelvin Ananda Mirden©**, jabatan, dan ringkasan profil dalam bahasa yang dipilih. Ringkasan memuat studi Teknologi Rekayasa Internet di Politeknik Elektronika Negeri Surabaya dan minat pada pengembangan web, rekayasa jaringan, serta keamanan siber. Sediakan tombol ikon LinkedIn, GitHub, dan Instagram, diikuti tombol unduh CV. Simbol © mengikuti nama dengan ukuran yang sama seperti yang diarahkan `design.md`. Tombol unduh nonaktif sampai berkas CV final tersedia.
+2. **Keahlian** — ditampilkan sebagai card; daftar keahlian dan pengelompokan **TBD**.
+3. **Pengalaman** — section berada setelah Keahlian dan sebelum Proyek. Rincian pengalaman **belum diberikan (TBD)**.
+4. **Proyek** — menampilkan dua proyek. Setiap proyek dapat memuat gambar, judul, informasi/ringkasan, dan tautan repo atau website. Tautan bersifat opsional.
+5. **Pendidikan** — sudah diisi dengan data berikut:
    - SMKN 1 Kota Kediri — Jurusan Teknik Jaringan Komputer dan Telekomunikasi.
    - Politeknik Elektronika Negeri Surabaya — Program Studi Teknologi Rekayasa Internet.
    Tahun pendidikan dan status (sedang berlangsung/lulus) belum diberikan dan tidak boleh diasumsikan.
-7. **Kontak** — tampilkan LinkedIn (`https://www.linkedin.com/in/kelvin-ananda-mirden-454320307/`), GitHub (`https://github.com/imkylevinn/`), dan Instagram (`https://www.instagram.com/kwlpinn._/`) dengan ikon masing-masing. Jangan tampilkan email.
-8. **CV/Resume** — sediakan aksi unduh CV. Berkas akan diberikan nanti; format dan lokasinya **TBD**. Sertakan footer dengan copyright dan tautan kembali ke hero pada slide ini.
+6. **Kontak** — sediakan form dengan nama, email untuk balasan, subjek, dan pesan. Pada layar lebar, field nama dan email ditata berdampingan; pada layar kecil, susun semua field secara vertikal. Di bawah form, tampilkan teks pengantar “Terhubung juga melalui” diikuti tautan LinkedIn (`https://www.linkedin.com/in/kelvin-ananda-mirden-454320307/`), GitHub (`https://github.com/imkylevinn/`), dan Instagram (`https://www.instagram.com/kwlpinn._/`) dengan ikon masing-masing. Jangan tampilkan alamat email penerima secara publik. Tujuan pengiriman form belum ditentukan; tombol kirim tetap nonaktif sampai mekanisme pengiriman disepakati. Letakkan footer dengan copyright dan tautan kembali ke hero di bagian bawah section ini.
 
 ### Foto dan aset
 
@@ -52,14 +51,16 @@ Foto potret, gambar proyek, CV, dan aset lain belum disediakan. Jangan menggunak
 - Navigasi mengarah ke bagian-bagian yang tersedia.
 - Halaman bergerak vertikal dengan satu bagian per slide dan snap ke awal bagian setelah scroll; navbar tetap tersedia di bagian atas.
 - Bagian yang kontennya lebih tinggi dari viewport tetap dapat digulir sampai selesai.
-- Footer berada di bagian bawah slide CV/Resume dan tidak menjadi slide tambahan.
+- Footer berada di bagian bawah section Kontak.
 - Tombol bahasa di navbar mengganti konten antara Bahasa Indonesia dan Inggris. Terjemahan untuk seluruh konten harus tersedia; bahasa awal selalu Bahasa Indonesia dan pilihan bahasa tidak disimpan.
 - Terjemahan Inggris dapat disiapkan setelah konten Bahasa Indonesia disetujui.
 - Toggle tema berpindah antara tema gelap dan terang. Tema gelap selalu menjadi tema awal dan pilihan tema tidak disimpan. Arah tema terang adalah inversi monokrom; nilai palet spesifik perlu diputuskan sebelum implementasi visualnya.
 - Tidak ada filter proyek pada versi awal.
 - Tautan website proyek membuka tujuan eksternal di tab baru jika URL tersedia. Jika URL website tidak tersedia, card proyek tetap ditampilkan tanpa tautan.
-- Tombol unduh CV memerlukan berkas CV final; lokasi dan format berkas **TBD**.
+- Tombol unduh CV berada di Hero dan memerlukan berkas CV final; sampai berkas tersedia, tombol ditampilkan nonaktif dengan keterangan yang jelas. Lokasi dan format berkas **TBD**.
+- Form kontak menampilkan field nama, email balasan, subjek, dan pesan. Pengiriman belum diaktifkan; jangan berpura-pura pesan berhasil dikirim atau mengirimkannya ke tujuan yang belum disetujui.
 - Detail kontak tidak boleh direkayasa atau dipublikasikan sebelum diberikan.
+- Tombol ikon media sosial yang sama ditampilkan di Hero dan Kontak.
 
 ## 5. Arah visual
 
@@ -70,8 +71,8 @@ Tampilan dasar mengikuti `design.md`:
 - Beri ruang kosong yang lega dan satu fokus utama per layar.
 - Panel hero membulat tanpa border putih; hindari bayangan.
 - Gunakan Helvetica Neue untuk heading, Inter untuk teks isi, dan IBM Plex Mono untuk label, navigasi, serta tombol.
-- Urutan latar bagian: Hero gelap → Tentang Saya terang → Keahlian gelap → Pengalaman terang → Proyek gelap → Pendidikan terang → Kontak gelap → CV/Resume terang.
-- Foto hero menyatu dengan latar gelap dan tidak boleh tertutup teks.
+- Urutan latar bagian: Hero gelap → Keahlian terang → Pengalaman gelap → Proyek terang → Pendidikan gelap → Kontak terang.
+- Foto hero menyatu dengan latar gelap, sejajar tengah secara vertikal dengan konten hero, dan tidak boleh tertutup teks.
 - Bahasa editorial ringkas, lugas, dan menghindari klise pemasaran.
 
 ### Token warna tema gelap
@@ -115,17 +116,17 @@ Gunakan Helvetica Neue untuk heading, Inter untuk teks isi, dan IBM Plex Mono un
 
 ### Responsif
 
-- **≥1024px:** layout penuh, navigasi di tengah, foto hero sekitar 40% lebar dan menempel di kanan bawah.
-- **768–1023px:** navigasi menjadi menu; foto hero sekitar 50% lebar.
+- **≥1024px:** layout penuh, navigasi di tengah, foto hero sekitar 40% lebar di sisi kanan dan sejajar tengah secara vertikal dengan blok konten hero.
+- **768–1023px:** navigasi menjadi menu; foto hero sekitar 50% lebar dan sejajar tengah dengan konten hero.
 - **<768px:** foto di atas dan teks di bawah; gunakan margin luar panel hero 12px tanpa border putih.
 - Semua bagian dan kontrol harus tetap dapat digunakan pada layar kecil.
 - Ikon LinkedIn, GitHub, dan Instagram tampil bersama label tautan kontak dan tetap memiliki nama yang dapat dibaca pembaca layar.
 
 ### Motion dan aksesibilitas
 
-- Gunakan GSAP untuk animasi hero bertahap, reveal judul/garis bagian saat discroll, serta animasi masuk navbar dan menu mobile.
-- Animasi hero dan reveal tiap section berjalan kembali setiap kali section dimasuki; animasi tidak hanya berjalan sekali.
-- Tombol menginversi warna saat hover dan fokus: pada latar gelap menjadi latar `paper-hover` dengan teks `ink`; pada latar terang menjadi latar `paper-hover` dengan teks `ink` dan border `ink`. Transisi warna 500ms dengan `cubic-bezier(0.23, 1, 0.32, 1)`.
+- Gunakan GSAP untuk animasi hero bertahap, reveal judul/garis serta seluruh konten dan item tiap bagian saat discroll, termasuk form, daftar, tautan, dan footer. Animasi teks hanya menggeser posisi; teks harus tetap terlihat sebelum, selama, dan setelah animasi.
+- Animasi hero dan reveal semua konten tiap section berjalan kembali setiap kali section dimasuki; animasi tidak hanya berjalan sekali dan tidak boleh menyembunyikan konten saat section ditinggalkan.
+- Semua tombol dan tautan yang ditata sebagai tombol menginversi warna saat hover dan fokus: pada latar gelap menjadi latar `paper-hover` dengan teks `ink`; pada latar terang menjadi latar `paper-hover` dengan teks `ink` dan border `ink`. Berlaku pada kontrol bahasa/menu, unduh CV, kirim pesan, serta tautan sosial bergaya tombol. Transisi warna 500ms dengan `cubic-bezier(0.23, 1, 0.32, 1)`.
 - Hover tombol juga memberi lift/scale ringan selama 200ms. Underline navbar membentang saat hover atau fokus.
 - Hormati `prefers-reduced-motion`.
 - Pada `prefers-reduced-motion`, nonaktifkan smooth scroll dan gunakan snap proximity agar perpindahan tidak dipaksakan.
@@ -150,9 +151,11 @@ Gunakan Helvetica Neue untuk heading, Inter untuk teks isi, dan IBM Plex Mono un
 - Tema awal adalah gelap; spesifikasi tema terang disepakati sebelum tampilannya diimplementasikan.
 - Latar bagian mengikuti urutan gelap/terang yang ditetapkan dan dimulai dari hero gelap.
 - Scroll vertikal dan tautan navbar berpindah per bagian dengan snap; navbar tetap tersedia.
-- Tombol menginversi warna saat hover/fokus dengan transisi yang menghormati `prefers-reduced-motion`.
+- Semua tombol dan tautan yang ditata sebagai tombol menginversi warna saat hover/fokus dengan transisi yang menghormati `prefers-reduced-motion`.
 - Layout mengikuti breakpoint, grid, tipografi, bentuk, dan token tema gelap yang ditetapkan di atas.
-- Navigasi, toggle, tautan, dan tombol unduh dapat digunakan dengan keyboard; fokus terlihat dan target sentuh minimal 44×44px.
+- Navigasi, toggle, tautan, dan tombol unduh di Hero dapat diakses melalui keyboard; fokus terlihat dan target sentuh minimal 44×44px. Tombol unduh nonaktif dan menjelaskan statusnya sebelum berkas CV final tersedia.
+- Form kontak memiliki label yang terhubung ke setiap field, layout responsif, dan keterangan bahwa pengiriman belum aktif; tidak ada pengiriman data sebelum tujuannya dikonfirmasi.
+- Footer Kontak memiliki jarak visual yang cukup dari kelompok tautan sosial di atasnya.
 - Animasi menghormati `prefers-reduced-motion`; kontras teks memenuhi minimal 4.5:1.
 - Tidak ada data profil, kontak, aset, atau detail proyek yang dibuat-buat.
 
@@ -165,19 +168,21 @@ Gunakan Helvetica Neue untuk heading, Inter untuk teks isi, dan IBM Plex Mono un
 | Apakah pilihan tema disimpan saat pengguna kembali | Tidak; selalu mulai dari tema gelap |
 | Bahasa awal saat halaman dibuka | Bahasa Indonesia |
 | Penyimpanan bahasa pilihan | Tidak; kembali ke Bahasa Indonesia saat halaman dibuka ulang |
-| Urutan bagian halaman | Hero → Tentang Saya → Keahlian → Pengalaman → Proyek → Pendidikan → Kontak → CV/Resume |
+| Urutan bagian halaman | Hero → Keahlian → Pengalaman → Proyek → Pendidikan → Kontak; ringkasan profil dan ikon sosial juga tersedia di Hero |
+| Aksi unduh CV | Tombol ditempatkan di Hero; berkas final belum tersedia sehingga tombol nonaktif |
 | Bentuk nama hero | Kelvin Ananda Mirden© |
 | Foto potret | Akan diberikan nanti |
 | Perlakuan sebelum foto tersedia | Gunakan placeholder netral |
 | Alt text foto | TBD sampai foto tersedia |
-| Konten Tentang Saya dan daftar keahlian | TBD; belum diberikan |
+| Daftar keahlian | TBD; belum diberikan |
 | Pengalaman | Section ditambahkan setelah Keahlian; isi/detail pengalaman belum diberikan (TBD). |
 | Pendidikan | Sebagian terisi: dua institusi dan program studi sudah diberikan. Tahun pendidikan serta status (sedang berlangsung/lulus) masih TBD. |
 | Data dan gambar untuk dua proyek; perilaku jika URL website proyek tidak tersedia | TBD |
 | Tab tujuan tautan proyek | Tab baru |
 | Tampilan proyek tanpa URL website | Card tetap ditampilkan tanpa tautan |
-| Metode/detail kontak | LinkedIn, GitHub, dan Instagram; email tidak ditampilkan |
-| Berkas CV | Akan diberikan nanti |
+| Metode/detail kontak | Form nama, email untuk balasan, subjek, dan pesan; tautan LinkedIn, GitHub, dan Instagram tetap ditampilkan. Alamat email penerima tidak ditampilkan. |
+| Tujuan pengiriman form kontak | Belum ditentukan; saat ini form hanya UI dan tombol kirim nonaktif |
+| Berkas CV | Belum diberikan; tombol di Hero akan diaktifkan setelah berkas final tersedia |
 | Format dan lokasi CV | TBD |
 | Hosting dan domain | TBD |
 | Penanganan file komponen yang dirujuk `design.md` | Buat komponen React langsung berdasarkan design.md; sticker sheet tidak diperlukan |

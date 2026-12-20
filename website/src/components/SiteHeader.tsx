@@ -4,13 +4,11 @@ import gsap from 'gsap'
 import { translations, type Language, type SectionId } from '../i18n'
 
 const navigationIds: SectionId[] = [
-  'about',
   'skills',
   'experience',
   'projects',
   'education',
   'contact',
-  'resume',
 ]
 
 type SiteHeaderProps = {
